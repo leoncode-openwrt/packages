@@ -2,14 +2,14 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=usteer
 PKG_VERSION:=2026.09.07
-PKG_RELEASE:=3
+PKG_RELEASE:=4
 
-# Final reviewed source; runtime/CMake/install files match deployed f0699d0.
-USTEER_SOURCE_COMMIT:=947969722087281b874fe7b4dbfe36c5b462c1fc
+# Source pinned to the hybrid IPv4 peer transport implementation.
+USTEER_SOURCE_COMMIT:=80b47059c6c860672f48dfa0c3fc3d1f8963d10e
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-$(USTEER_SOURCE_COMMIT).tar.xz
 # stage-sdk.sh places the verified, unpublished source archive here.
 PKG_SOURCE_URL:=file://$(TOPDIR)/custom-distfiles
-PKG_HASH:=c19f7b38b0f5045c114107a772f9b4c0d88a326b212c59901691e6b470b9f45d
+PKG_HASH:=47dfcbc9ac278b6185ebf160ad28bf2faee20a7769f7d07c665053c062c3d4db
 
 PKG_LICENSE:=GPL-2.0-only
 PKG_BUILD_DEPENDS:=libpcap
@@ -23,13 +23,13 @@ CMAKE_OPTIONS += -DBUILD_TESTING=ON
 define Package/usteer
   SECTION:=net
   CATEGORY:=Network
-  TITLE:=Usteer with bounded remote updates
+  TITLE:=Usteer with optional IPv4 unicast updates
   DEPENDS:=+libubox +libubus +libblobmsg-json +libnl-tiny
 endef
 
 define Package/usteer/description
- Usteer with the deployed MTU-safe remote-update and socket-startup fixes.
- Rebuilt as revision 3 for the OpenWrt 25.12.6 userspace ABI.
+ Usteer with MTU-bounded updates and optional IPv4 discovery and unicast.
+ The existing broadcast transport remains the default.
 endef
 
 define Package/usteer/conffiles

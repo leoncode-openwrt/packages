@@ -9,6 +9,14 @@ This is an independent packaging repository. Sources remain reviewable upstream 
 | [usteer](https://github.com/leoncode-openwrt/usteer) | `main` | usteer / aarch64_cortex-a53, mipsel_24kc |
 | [odhcpd](https://github.com/leoncode-openwrt/odhcpd) | `main` | odhcpd-ipv6only / x86_64 |
 
+## Usteer revision 4
+
+The packaged init script passes the optional UCI boolean `hybrid_ipv4` to
+usteerd. The default continues to use broadcast. Opt in on a trusted IPv4
+LAN to use discovery every five seconds and unicast state updates. Legacy
+peers continue to broadcast. The source pin must reach the Usteer main
+branch before the release check can pass. Snapshot builds are separate.
+
 ## Automatic release builds
 
 Actions checks the official OpenWrt version inventory twice daily. Final releases

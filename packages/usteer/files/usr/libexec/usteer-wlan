@@ -1,0 +1,83 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Own one bridge table. Never change hostapd, port flags or other tables.
+set -eu
+set -f
+state=/var/run/usteer-wlan.active
+table=usteer_wifi_v4
+
+valid_name() {
+	case "$1" in
+		''|*[!a-zA-Z0-9_.:-]*) return 1 ;;
+	esac
+	[ "$(printf %s "$1" | wc -c)" -le 15 ]
+}
+
+remove_filter() {
+	[ -e "$state" ] || return 0
+	nft destroy table bridge "$table" || return 1
+	rm -f "$state"
+}
+
+apply_filter() {
+	local dev net devices="" radios names name
+	for net in $(uci -q get 'usteer.@usteer[-1].network'); do
+		valid_name "$net" || return 1
+		dev=$(ifstatus "$net" | jsonfilter -e '@.l3_device') || return 1
+		valid_name "$dev" || return 1
+		case " $devices " in
+			*" $dev "*) continue ;;
+		esac
+		devices="$devices $dev"
+	done
+	[ -n "$devices" ] || return 1
+	radios=$(iw dev) || return 1
+	names=$(printf '%s\n' "$radios" | awk '
+		$1 == "Interface" { name = (NF == 2 ? $2 : ""); next }
+		$1 == "type" {
+			if ($2 == "AP" && name != "" && !seen[name]++) print name
+			name = ""
+		}') || return 1
+
+	# A single nft transaction preserves the last good rules on failure.
+	{
+		echo "destroy table bridge $table"
+		echo "table bridge $table {"
+		echo " chain wifi_egress {"
+		echo "  type filter hook postrouting priority -5; policy accept;"
+		for name in $names; do
+			valid_name "$name" || continue
+			for dev in $devices; do
+				printf '  meta obrname "%s" oifname "%s" ether daddr ff:ff:ff:ff:ff:ff ip daddr 255.255.255.255 udp sport 16720 udp dport 16720 counter drop\n' "$dev" "$name"
+			done
+		done
+		echo " }"
+		echo "}"
+	} | nft -f -
+}
+
+exec 9>/var/lock/usteer-wlan.lock
+flock -x 9
+case "$1" in
+	stop) remove_filter; exit ;;
+	refresh) [ -e "$state" ] || exit 0 ;;
+	start) ;;
+	*) exit 2 ;;
+esac
+case "$(uci -q get 'usteer.@usteer[-1].suppress_wlan_broadcast' || :)" in
+	1|on|true|yes|enabled) ;;
+	*) remove_filter; exit ;;
+esac
+if [ ! -e "$state" ]; then
+	# Do not adopt a pre-existing, unrelated table.
+	tables=$(nft list tables) || exit 1
+	if printf '%s\n' "$tables" | grep -Fxq "table bridge $table"; then
+		logger -t usteer-wlan -p daemon.err "Table $table already exists"
+		exit 1
+	fi
+	touch "$state"
+fi
+apply_filter || {
+	logger -t usteer-wlan -p daemon.err "Could not update WLAN broadcast rules"
+	exit 1
+}

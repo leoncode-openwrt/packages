@@ -16,6 +16,9 @@ config usteer
 	# IPv4 only: broadcast discovery, unicast updates on a trusted LAN
 	#option hybrid_ipv4 '0'
 
+	# Wired backhaul only. Keep IPv4 Usteer broadcasts off AP interfaces.
+	#option suppress_wlan_broadcast '0'
+
 	# Minimum level of logged messages
 	# 0 = fatal
 	# 1 = info

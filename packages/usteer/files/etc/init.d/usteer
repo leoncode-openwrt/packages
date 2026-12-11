@@ -123,7 +123,12 @@ service_started() {
 	load_config
 }
 
+stop_service() {
+	/usr/libexec/usteer-wlan stop
+}
+
 service_triggers() {
+	procd_add_raw_trigger "usteer.wlan" 1500 /usr/libexec/usteer-wlan refresh
 	procd_add_reload_trigger usteer
 	procd_add_raw_trigger "interface.*" 2000 /etc/init.d/usteer reload
 }
@@ -134,8 +139,12 @@ start_service()
 	ENABLED="$(uci -q get usteer.@usteer[-1].enabled)"
 	ENABLED="${ENABLED:-1}"
 
-	[ "$ENABLED" -gt 0 ] || return
+	if [ "$ENABLED" -eq 0 ]; then
+		/usr/libexec/usteer-wlan stop
+		return
+	fi
 
+	/usr/libexec/usteer-wlan start || logger -t usteer -p daemon.err "WLAN filter setup failed"
 	procd_open_instance
 	procd_set_param command "$PROG"
 	procd_close_instance

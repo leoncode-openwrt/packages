@@ -7,6 +7,7 @@ task_arch=$1
 task_sdk=$(realpath "$2")
 task_repo=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
 python3 "$task_repo/scripts/sdk-provenance.py" check-sdk "$task_arch" "$task_sdk"
+python3 "$task_repo/scripts/usteer-indexes.py" "$task_arch" "$task_sdk"
 task_group=$(jq -ce --arg arch "$task_arch" '.groups[] | select(.arch == $arch)' "$task_repo/build-matrix-25.12.6.json")
 [[ $(uname -s) == Linux && -x "$task_sdk/scripts/feeds" ]] || exit 2
 [[ ! -e "$task_sdk/.custom-prepared" ]] || { echo 'Use a fresh SDK, not a previously prepared one.' >&2; exit 2; }

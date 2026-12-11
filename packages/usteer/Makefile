@@ -2,7 +2,7 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=usteer
 PKG_VERSION:=2026.09.07
-PKG_RELEASE:=4
+PKG_RELEASE:=5
 
 # Source pinned to the hybrid IPv4 peer transport implementation.
 USTEER_SOURCE_COMMIT:=80b47059c6c860672f48dfa0c3fc3d1f8963d10e
@@ -23,7 +23,8 @@ CMAKE_OPTIONS += -DBUILD_TESTING=ON
 define Package/usteer
   SECTION:=net
   CATEGORY:=Network
-  TITLE:=Usteer with optional IPv4 unicast updates
+  TITLE:=Usteer with optional IPv4 unicast and WLAN broadcast suppression
+  EXTRA_DEPENDS:=nftables (>=1.0.7), kmod-nft-bridge (>=5.15), iw (>=5.0)
   DEPENDS:=+libubox +libubus +libblobmsg-json +libnl-tiny
 endef
 
@@ -38,6 +39,9 @@ endef
 
 define Package/usteer/install
 	$(INSTALL_DIR) $(1)/sbin $(1)/etc/init.d $(1)/etc/config
+	$(INSTALL_DIR) $(1)/usr/libexec $(1)/etc/hotplug.d/net
+	$(INSTALL_BIN) ./files/usr/libexec/usteer-wlan $(1)/usr/libexec/usteer-wlan
+	$(INSTALL_DATA) ./files/etc/hotplug.d/net/99-usteer-wlan $(1)/etc/hotplug.d/net/99-usteer-wlan
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/usteerd $(1)/sbin/
 	$(INSTALL_BIN) ./files/etc/init.d/usteer $(1)/etc/init.d/usteer
 	$(INSTALL_CONF) ./files/etc/config/usteer $(1)/etc/config/usteer

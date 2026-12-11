@@ -1,0 +1,8 @@
+# Let procd coalesce network changes while netifd finishes configuring the APs.
+case "$ACTION" in
+	add|remove|move)
+		if [ -e /var/run/usteer-wlan.active ]; then
+			ubus call service event '{"type":"usteer.wlan","data":{}}'
+		fi
+		;;
+esac

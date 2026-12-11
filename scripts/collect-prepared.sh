@@ -63,7 +63,12 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
     case "$task_name" in
         ustp) test -x "$task_temp/extract-$task_name/etc/init.d/ustpd" ;;
         usteer) test -x "$task_temp/extract-$task_name/etc/init.d/usteer"
-                test -f "$task_temp/extract-$task_name/etc/config/usteer" ;;
+                test -f "$task_temp/extract-$task_name/etc/config/usteer"
+                test -x "$task_temp/extract-$task_name/usr/libexec/usteer-wlan"
+                test -f "$task_temp/extract-$task_name/etc/hotplug.d/net/99-usteer-wlan"
+                for dep in iw nftables kmod-nft-bridge; do
+                    jq -e --arg d "$dep" 'any(.info.depends[]; startswith($d + ">="))' "$task_metadata" >/dev/null
+                done ;;
         odhcpd-ipv6only) test -x "$task_temp/extract-$task_name/etc/init.d/odhcpd"
                        test -x "$task_temp/extract-$task_name/usr/sbin/odhcpd-update" ;;
     esac
@@ -83,6 +88,16 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
     task_specs+=("$task_name=$task_version")
 done < <(jq -r '.artifacts[] | [.name,.version,.binary] | @tsv' <<<"$task_group")
 
+# Only use the distribution key for the runtime indexes, never for accepting build artifacts.
+runtime_repos=()
+mkdir "$task_temp/solver-keys"
+cp "$task_sdk/public-key.pem" "$task_temp/solver-keys/sdk.pem"
+if [[ $task_arch != x86_64 ]]; then
+    cp "$task_sdk"/usteer-indexes/openwrt-*.pem "$task_temp/solver-keys/"
+    for index in base target kmods; do
+        runtime_repos+=(--repository "$task_sdk/usteer-indexes/$index.adb")
+    done
+fi
 mkdir "$task_temp/root"
 # --simulate does not initialize a missing database, even with --initdb.
 # Initialize an EMPTY disposable database first; no packages or scripts run.
@@ -90,8 +105,8 @@ mkdir "$task_temp/root"
     --keys-dir "$task_temp/keys" --repositories-file /dev/null --no-scripts \
     --no-network add
 "$task_apk" --root "$task_temp/root" --usermode --initdb --arch "$task_apk_arch" \
-    --keys-dir "$task_temp/keys" --repositories-file /dev/null \
-    --repository "$task_temp/all-built/packages.adb" --simulate --no-scripts --no-network \
+    --keys-dir "$task_temp/solver-keys" --repositories-file /dev/null \
+    --repository "$task_temp/all-built/packages.adb" "${runtime_repos[@]}" --simulate --no-scripts --no-network \
     add "${task_specs[@]}" 2>&1 | tee "$task_temp/candidate/evidence/dependency-simulation.txt"
 
 "$task_apk" mkndx --keys-dir "$task_temp/keys" --sign-key "$task_sdk/private-key.pem" \
@@ -105,7 +120,7 @@ cp "$task_sdk/.custom-build-receipt.json" "$task_temp/candidate/evidence/build-r
 jq '.inputs.source_manifest' "$task_sdk/.custom-build-receipt.json" > "$task_temp/candidate/evidence/prepared-pins.json"
 jq '.inputs.group' "$task_sdk/.custom-build-receipt.json" > "$task_temp/candidate/evidence/build-group.json"
 jq -n --arg arch "$task_arch" \
-    '{release:"25.12.6",architecture:$arch,signature:"isolated SDK build key; not the production feed key",signature_verified:true,metadata_verified:true,elf_verified:true,dependency_simulation:"passed against packages built in this SDK; no install scripts executed",device_tested:false,published:false}' \
+    '{release:"25.12.6",architecture:$arch,signature:"isolated SDK build key; not the production feed key",signature_verified:true,metadata_verified:true,elf_verified:true,dependency_simulation:"passed using SDK packages and applicable signed OpenWrt runtime indexes; no scripts executed",device_tested:false,published:false}' \
     > "$task_temp/candidate/verification.json"
 (cd "$task_temp/candidate" && sha256sum ./*.apk packages.adb build-public-key.pem verification.json > SHA256SUMS)
 cp -a "$task_temp/candidate" "$task_output/$task_arch"

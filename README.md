@@ -118,3 +118,24 @@ manual dispatch is available. No artificial keepalive commits are created.
 
 The former fixed-version publication/source-tip workflows are retired here.
 Existing JxnLexn repositories, device feeds and trust stores remain unchanged.
+
+## Optional WLAN filter in Usteer r5
+
+Use this only with wired AP backhaul. Add `option suppress_wlan_broadcast '1'`
+to the Usteer section and reload Usteer. Leave the option unset or set it to
+zero to disable it. The option belongs to the package service, so changing
+the daemon configuration over ubus alone does not toggle the filter.
+
+The package depends on iw, nftables and kmod-nft-bridge. Keep the matching
+OpenWrt distribution repositories enabled. The installation checks use the
+signed OpenWrt runtime indexes alongside SDK candidates. The 25.12 APK
+verification key is scoped to the dependency solver and comes from the
+OpenWrt 25.12 distribution.
+
+The helper enumerates AP interfaces with iw, scopes them to the configured
+network devices and replaces only its own bridge table (usteer_wifi_v4).
+It drops only outgoing Ethernet broadcasts to 255.255.255.255 with UDP
+source and destination port 16720. It also covers legacy client BSSs.
+Station and mesh interfaces are excluded. Do not enable this on APs
+carrying inter-AP traffic over a wireless AP interface. Net hotplug events
+request a delayed refresh via procd. Service stop removes the table.

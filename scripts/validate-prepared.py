@@ -18,7 +18,7 @@ RELEASE = "25.12.6"
 EXPECTED_PINS = {
     "odhcpd-stable": ("openwrt/odhcpd", "5d7be43f8b9dec0eb47e245cfab81108bb131273"),
     "ustp": ("leoncode-openwrt/ustp", "8d50cbac0c54f936dbcc47985957827d6e03a6de"),
-    "usteer": ("leoncode-openwrt/usteer", "947969722087281b874fe7b4dbfe36c5b462c1fc"),
+    "usteer": ("leoncode-openwrt/usteer", "80b47059c6c860672f48dfa0c3fc3d1f8963d10e"),
 }
 EXPECTED_PATCHES = {
     "odhcpd-stable": {
@@ -362,7 +362,7 @@ def self_test(root):
         for label, recipe, field, value in [
             ("missing required DNS backport", "odhcpd-stable", "patches", []),
             ("incorrect source tree attestation", "odhcpd-stable", "git_tree", "a" * 40),
-            ("abbreviated source pin", "usteer", "commit", "94796972"),
+            ("abbreviated source pin", "usteer", "commit", "80b47059"),
         ]:
             changed = copy.deepcopy(original)
             changed["recipes"][recipe][field] = value

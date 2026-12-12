@@ -27,9 +27,12 @@ and verifies the installed default.
 
 Feed revision 7 adds the [optional upload burst](https://github.com/leoncode-openwrt/cake-autorate/pull/2).
 It defaults to zero independently of directional backoff. Set
-`enable_upload_burst=1` in the managed profile to allow up to six 6% steps
-after sustained high upload with clean probes. The regular maximum high-load
-step must be 4%. CI exercises both policies and checks both installed defaults.
+`enable_upload_burst=1` in the managed profile and restart the running
+`cake-autorate-managed` service to apply changes. Both shapers must have
+rate adjustment enabled, with a regular maximum high-load step of 4%.
+Three consecutive high-upload samples each need a clean probe response
+before the next sample. Up to six upload steps may then reach 6%.
+CI exercises both policies and checks both installed defaults.
 
 For an intentional migration, back up SQM and the existing profile, stop and
 disable any previous controller, and archive its init script outside

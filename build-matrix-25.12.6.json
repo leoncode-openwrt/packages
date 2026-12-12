@@ -30,7 +30,7 @@
         },
         {
           "name": "cake-autorate",
-          "version": "2026.10.29~2ebb98c0-r1",
+          "version": "2026.12.12~f8947180-r1",
           "binary": "usr/lib/cake-autorate/cake-autorate.sh"
         }
       ]

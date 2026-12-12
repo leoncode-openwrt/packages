@@ -44,6 +44,9 @@ start_service
             self.assertEqual(active.returncode, 0, active.stderr)
             self.assertIn(f'command /bin/bash /usr/lib/cake-autorate/cake-autorate.sh {profile}', active.stdout)
             self.assertIn('CAKE_AUTORATE_SCRIPT_PREFIX=/usr/lib/cake-autorate', active.stdout)
+            # Early profile validation writes to stderr before the controller
+            # has installed its own log handler.
+            self.assertIn('stderr 1', active.stdout.splitlines())
 
     def test_archived_and_current_feeds(self):
         for arch, rev, include, ok in [('x86_64', 4, False, True), ('x86_64', 5, True, True),

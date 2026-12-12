@@ -81,6 +81,7 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
             bash -n "$tree/usr/lib/cake-autorate/$script"
         done
         bash -n "$tree/usr/share/cake-autorate/config.primary.sh.example"
+        grep -qx 'enable_directional_backoff=0' "$tree/usr/lib/cake-autorate/defaults.sh"
         test ! -e "$tree/etc/init.d/cake-autorate"
         test ! -e "$tree/etc/cake-autorate/config.primary.sh"
         test ! -e "$tree/root"

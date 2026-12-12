@@ -16,7 +16,14 @@ Feed revision 5 adds a router package from the pinned LeonCode source tree.
 It uses Bash, fping and existing SQM shapers. The build ships the upstream
 profile as an example under `/usr/share/cake-autorate/config.primary.sh.example`.
 The managed procd service stays idle without a profile. No local router
-configuration or changes to the upstream control algorithm are included.
+configuration is included.
+
+Feed revision 6 ships the [directional backoff option](https://github.com/leoncode-openwrt/cake-autorate/pull/1).
+It defaults to zero. Set `enable_directional_backoff=1` in the managed
+instance profile to opt in when using ping or fping with both shapers active.
+Only the first cut on the quieter side may be softened. Sustained congestion
+retains the regular reductions. CI runs the pinned controller regression tests
+and verifies the installed default.
 
 For an intentional migration, back up SQM and the existing profile, stop and
 disable any previous controller, and archive its init script outside

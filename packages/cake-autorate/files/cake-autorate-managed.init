@@ -17,6 +17,7 @@ start_service() {
 	procd_set_param command /bin/bash "$prefix/cake-autorate.sh" "$profile"
 	procd_set_param env CAKE_AUTORATE_SCRIPT_PREFIX="$prefix" CAKE_AUTORATE_CONFIG_PREFIX=/etc/cake-autorate
 	procd_set_param file "$profile"
+	procd_set_param stderr 1
 	procd_set_param respawn 3600 5 5
 	procd_close_instance
 }

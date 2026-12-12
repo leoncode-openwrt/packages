@@ -84,7 +84,9 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
         test ! -e "$tree/etc/init.d/cake-autorate"
         test ! -e "$tree/etc/cake-autorate/config.primary.sh"
         test ! -e "$tree/root"
-        jq -e '["bash","fping","sqm-scripts"] - .info.depends == []' "$task_metadata" >/dev/null
+        for dep in bash fping sqm-scripts; do
+            jq -e --arg d "$dep" 'any(.info.depends[]; startswith($d + ">="))' "$task_metadata" >/dev/null
+        done
     else
         readelf -h -l -d "$task_temp/extract-$task_name/$task_binary" > "$task_elf"
         case "$task_arch" in

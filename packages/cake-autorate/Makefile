@@ -18,7 +18,7 @@ define Package/cake-autorate
   CATEGORY:=Network
   TITLE:=Adaptive bandwidth control for CAKE (LeonCode)
   URL:=https://github.com/leoncode-openwrt/cake-autorate
-  EXTRA_DEPENDS:=bash, fping, sqm-scripts
+  EXTRA_DEPENDS:=bash (>=5.1), fping (>=5.0), sqm-scripts (>=1.6)
 endef
 
 define Package/cake-autorate/description

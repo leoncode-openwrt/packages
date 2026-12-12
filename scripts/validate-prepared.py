@@ -16,7 +16,7 @@ import tempfile
 RELEASE = "25.12.6"
 # Deliberate source changes require review of these pins, the manifests and tests.
 EXPECTED_PINS = {
-    "cake-autorate": ("leoncode-openwrt/cake-autorate", "2ebb98c0b198f01994c9f04ca03bff3c5c9ff2a2"),
+    "cake-autorate": ("leoncode-openwrt/cake-autorate", "f89471801207b237dd641bb612761cd8f16ab6fb"),
     "odhcpd-stable": ("openwrt/odhcpd", "5d7be43f8b9dec0eb47e245cfab81108bb131273"),
     "ustp": ("leoncode-openwrt/ustp", "8d50cbac0c54f936dbcc47985957827d6e03a6de"),
     "usteer": ("leoncode-openwrt/usteer", "80b47059c6c860672f48dfa0c3fc3d1f8963d10e"),

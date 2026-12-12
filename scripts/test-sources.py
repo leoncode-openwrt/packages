@@ -44,6 +44,8 @@ def main():
             comparison = json.loads(subprocess.check_output([
                 'gh', 'api', f'repos/{pin["repository"]}/compare/{pin["commit"]}...{branch}'], text=True))
             assert comparison['status'] in ('ahead', 'identical'), f'{recipe}: source pin is not on {branch}'
+            if recipe == 'cake-autorate':
+                run('bash', 'tests/directional-backoff.sh', cwd=source)
             sources[recipe] = source
         deps = ROOT / 'tests/dependencies'
         for dep in json.loads((deps / 'lock.json').read_text()):

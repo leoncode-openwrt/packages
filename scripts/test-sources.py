@@ -46,6 +46,7 @@ def main():
             assert comparison['status'] in ('ahead', 'identical'), f'{recipe}: source pin is not on {branch}'
             if recipe == 'cake-autorate':
                 run('bash', 'tests/directional-backoff.sh', cwd=source)
+                run('bash', 'tests/upload-burst.sh', cwd=source)
             sources[recipe] = source
         deps = ROOT / 'tests/dependencies'
         for dep in json.loads((deps / 'lock.json').read_text()):

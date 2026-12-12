@@ -25,6 +25,12 @@ Only the first cut on the quieter side may be softened. Sustained congestion
 retains the regular reductions. CI runs the pinned controller regression tests
 and verifies the installed default.
 
+Feed revision 7 adds the [optional upload burst](https://github.com/leoncode-openwrt/cake-autorate/pull/2).
+It defaults to zero independently of directional backoff. Set
+`enable_upload_burst=1` in the managed profile to allow up to six 6% steps
+after sustained high upload with clean probes. The regular maximum high-load
+step must be 4%. CI exercises both policies and checks both installed defaults.
+
 For an intentional migration, back up SQM and the existing profile, stop and
 disable any previous controller, and archive its init script outside
 `/etc/init.d`. The managed service refuses to run while the old

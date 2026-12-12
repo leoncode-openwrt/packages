@@ -16,7 +16,7 @@
   },
   "cake-autorate": {
     "repository": "leoncode-openwrt/cake-autorate",
-    "commit": "f89471801207b237dd641bb612761cd8f16ab6fb",
-    "tree": "1396a8594bd6be7a3d9832a094f52ab8c4102c04"
+    "commit": "5da5f328d10966d010b7b8493eca9718a826004c",
+    "tree": "5ed65e96991d395c26d67f398916de49557ca424"
   }
 }

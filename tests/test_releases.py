@@ -16,7 +16,7 @@ class Releases(unittest.TestCase):
 
     def test_manual_backfill_is_explicit_only(self):
         self.assertEqual(r.choose('25.12.5'), '25.12.5')
-        self.assertEqual(r.tag('25.12.5'), 'openwrt-25.12.5-r6')
+        self.assertEqual(r.tag('25.12.5'), 'openwrt-25.12.5-r7')
         with patch.object(r, 'fetch', return_value=b'{"versions_list":["25.12.5","25.12.6"]}'), patch.object(r.subprocess, 'check_output', return_value=json.dumps([[{'tag_name': r.tag('25.12.6'), 'draft': False}]])):
             self.assertEqual(r.choose(''), '')
 

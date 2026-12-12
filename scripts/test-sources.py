@@ -32,7 +32,9 @@ def main():
             for patch in entry['patches']:
                 run('git', 'apply', str(ROOT / patch['path']), cwd=source)
             run('git', 'init', '-q', cwd=source)
-            run('git', 'add', '-A', cwd=source)
+            # The pinned archive can include tracked files ignored by its own
+            # .gitignore (cake-autorate's lib.sh). Preserve their exact bytes.
+            run('git', '-c', 'core.autocrlf=false', 'add', '-f', '-A', cwd=source)
             tree = subprocess.check_output(['git', 'write-tree'], cwd=source, text=True).strip()
             pin = organization[recipe]
             assert tree == pin['tree'], f'{recipe}: patched source differs from organization commit'

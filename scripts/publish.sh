@@ -51,7 +51,8 @@ cat > dist-notes.md <<EOF
 LeonCode custom packages for OpenWrt $RELEASE.
 
 All three SDK builds and source regression suites passed. Each architecture
-archive includes two signed APKs, its signed index, checksums and evidence.
+archive includes signed APKs, its signed index, checksums and evidence.
+The x86_64 feed includes cake-autorate with a separate, opt-in service.
 The build-input archive and release lock identify the exact sources and SDKs.
 
 These are package releases, not firmware images or device upgrade approval.

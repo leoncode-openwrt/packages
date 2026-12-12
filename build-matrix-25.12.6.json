@@ -9,11 +9,13 @@
       "sdk_sha256": "1864152619092e781fa36a401960c8e9ae42d6a364c44ee5f0b197ca5f3c0fcc",
       "recipes": {
         "odhcpd": "odhcpd-stable",
-        "ustp": "ustp"
+        "ustp": "ustp",
+        "cake-autorate": "cake-autorate"
       },
       "packages": [
         "odhcpd-ipv6only",
-        "ustp"
+        "ustp",
+        "cake-autorate"
       ],
       "artifacts": [
         {
@@ -25,6 +27,11 @@
           "name": "ustp",
           "version": "2026.09.07~8d50cbac-r3",
           "binary": "sbin/ustpd"
+        },
+        {
+          "name": "cake-autorate",
+          "version": "2026.10.29~2ebb98c0-r1",
+          "binary": "usr/lib/cake-autorate/cake-autorate.sh"
         }
       ]
     },

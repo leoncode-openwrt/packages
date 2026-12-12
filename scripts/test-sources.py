@@ -32,15 +32,18 @@ def main():
             for patch in entry['patches']:
                 run('git', 'apply', str(ROOT / patch['path']), cwd=source)
             run('git', 'init', '-q', cwd=source)
-            run('git', 'add', '-A', cwd=source)
+            # The pinned archive can include tracked files ignored by its own
+            # .gitignore (cake-autorate's lib.sh). Preserve their exact bytes.
+            run('git', '-c', 'core.autocrlf=false', 'add', '-f', '-A', cwd=source)
             tree = subprocess.check_output(['git', 'write-tree'], cwd=source, text=True).strip()
             pin = organization[recipe]
             assert tree == pin['tree'], f'{recipe}: patched source differs from organization commit'
             remote = json.loads(subprocess.check_output(['gh', 'api', f'repos/{pin["repository"]}/git/commits/{pin["commit"]}'], text=True))
             assert remote['tree']['sha'] == tree
+            branch = "master" if recipe == "cake-autorate" else "main"
             comparison = json.loads(subprocess.check_output([
-                'gh', 'api', f'repos/{pin["repository"]}/compare/{pin["commit"]}...main'], text=True))
-            assert comparison['status'] in ('ahead', 'identical'), f'{recipe}: source pin is not on main'
+                'gh', 'api', f'repos/{pin["repository"]}/compare/{pin["commit"]}...{branch}'], text=True))
+            assert comparison['status'] in ('ahead', 'identical'), f'{recipe}: source pin is not on {branch}'
             sources[recipe] = source
         deps = ROOT / 'tests/dependencies'
         for dep in json.loads((deps / 'lock.json').read_text()):
@@ -66,6 +69,10 @@ def main():
             env.update(ASAN_OPTIONS='detect_leaks=1:abort_on_error=1', UBSAN_OPTIONS='halt_on_error=1',
                        LD_LIBRARY_PATH=str(prefix / 'lib'), PKG_CONFIG_PATH=str(prefix / 'lib/pkgconfig'))
             for recipe, source in sources.items():
+                if recipe == 'cake-autorate':
+                    for script in ('cake-autorate.sh', 'lib.sh', 'defaults.sh', 'config.primary.sh'):
+                        run('bash', '-n', str(source / script))
+                    continue
                 build = tmp / mode / recipe
                 if recipe == 'odhcpd-stable':
                     # This standalone parser test needs no daemon/UCI runtime.

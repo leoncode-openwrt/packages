@@ -8,6 +8,26 @@ This is an independent packaging repository. Sources remain reviewable upstream 
 | [ustp](https://github.com/leoncode-openwrt/ustp) | `main` | ustp / x86_64, aarch64_cortex-a53, mipsel_24kc |
 | [usteer](https://github.com/leoncode-openwrt/usteer) | `main` | usteer / aarch64_cortex-a53, mipsel_24kc |
 | [odhcpd](https://github.com/leoncode-openwrt/odhcpd) | `main` | odhcpd-ipv6only / x86_64 |
+| [cake-autorate](https://github.com/leoncode-openwrt/cake-autorate) | `master` | cake-autorate / x86_64 |
+
+## CAKE Autorate
+
+Feed revision 5 adds a router package from the pinned LeonCode source tree.
+It uses Bash, fping and existing SQM shapers. The build ships the upstream
+profile as an example under `/usr/share/cake-autorate/config.primary.sh.example`.
+The managed procd service stays idle without a profile. No local router
+configuration or changes to the upstream control algorithm are included.
+
+For an intentional migration, back up SQM and the existing profile, stop and
+disable any previous controller, and archive its init script outside
+`/etc/init.d`. The managed service refuses to run while the old
+`/etc/init.d/cake-autorate` exists. Verify both interfaces have CAKE queues.
+Review the example and create `/etc/cake-autorate/config.primary.sh` as a
+root-owned Bash file with mode 0600. Set the actual interfaces and rate limits.
+Enable and start `cake-autorate-managed` only after review. Verify both
+shapers, system logs and throughput under load. To revert, stop and disable
+the managed service before restoring the original controller. Never run two
+controllers on the same queues.
 
 ## Usteer revision 4
 
@@ -28,7 +48,7 @@ OpenWrt 25.12.5 is additionally allowed as an explicitly requested manual backfi
 Future incompatible SDKs fail validation instead of publishing partial packages.
 
 Each release verifies the signed OpenWrt SDK checksum lists, runs regression tests,
-builds all six packages, checks metadata, ELF architecture and dependencies, then
+builds all seven APKs, checks metadata, ELF architecture or shell payloads and dependencies, then
 signs packages and one aggregate index per architecture. All targets must pass.
 [GitHub Releases](https://github.com/leoncode-openwrt/packages/releases) contains
 architecture archives, source and SDK manifests, checksums and validation evidence.
@@ -100,9 +120,7 @@ inputs originate from the earlier JxnLexn work; publication branding is LeonCode
 
 All USTP builds use one recipe and the same source commit, including DSA reception
 and shutdown fixes, regardless of device role. odhcpd retains the deployed stable
-DNS relay backport rather than a newer unrelated fork tip. Each fork has an English
-`LEONCODE.md` explaining its changes and remaining upstream-review questions.
-Build pins must be ancestors of the corresponding repository's `main` branch.
+DNS relay backport rather than a newer unrelated fork tip. Build pins must be reachable from the branches in the table above.
 The older role-specific USTP builds remain in release `openwrt-25.12.6-r1`.
 
 Source updates require a reviewed commit/patch pin and tests. Changed package

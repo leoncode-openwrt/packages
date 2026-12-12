@@ -43,6 +43,18 @@
       "provenance": {
         "type": "public_commit"
       }
+    },
+    "cake-autorate": {
+      "repository": "leoncode-openwrt/cake-autorate",
+      "commit": "2ebb98c0b198f01994c9f04ca03bff3c5c9ff2a2",
+      "git_tree": "fa441b57d3d5ceb4f71e4ebada1464d3939b3a41",
+      "archive": "cake-autorate-2026.10.29~2ebb98c0.tar.xz",
+      "sha256": "bfe9c01ba6aa45e4d5f26837de8103878395e3fc2191ee1020ee8e0583d49b72",
+      "source_root": "cake-autorate-2026.10.29~2ebb98c0",
+      "patches": [],
+      "provenance": {
+        "type": "public_commit"
+      }
     }
   }
 }

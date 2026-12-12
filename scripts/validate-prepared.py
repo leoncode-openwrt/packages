@@ -16,11 +16,13 @@ import tempfile
 RELEASE = "25.12.6"
 # Deliberate source changes require review of these pins, the manifests and tests.
 EXPECTED_PINS = {
+    "cake-autorate": ("leoncode-openwrt/cake-autorate", "2ebb98c0b198f01994c9f04ca03bff3c5c9ff2a2"),
     "odhcpd-stable": ("openwrt/odhcpd", "5d7be43f8b9dec0eb47e245cfab81108bb131273"),
     "ustp": ("leoncode-openwrt/ustp", "8d50cbac0c54f936dbcc47985957827d6e03a6de"),
     "usteer": ("leoncode-openwrt/usteer", "80b47059c6c860672f48dfa0c3fc3d1f8963d10e"),
 }
 EXPECTED_PATCHES = {
+    "cake-autorate": {},
     "odhcpd-stable": {
         "999-dns-rewrite-relay-search-domains.patch":
             "92909f8647ff8f53ee13185452ce5070b0df4a5246c7c4ab486f60e2e82e92d7",
@@ -29,11 +31,11 @@ EXPECTED_PATCHES = {
     "usteer": {},
 }
 EXPECTED_GROUPS = {
-    "x86_64": ("x86_64", "x86/64", {"odhcpd": "odhcpd-stable", "ustp": "ustp"}),
+    "x86_64": ("x86_64", "x86/64", {"odhcpd": "odhcpd-stable", "ustp": "ustp", "cake-autorate": "cake-autorate"}),
     "aarch64_cortex-a53": ("aarch64_cortex-a53", "mediatek/filogic", {"ustp": "ustp", "usteer": "usteer"}),
     "mipsel_24kc": ("mipsel_24kc", "ramips/mt7621", {"ustp": "ustp", "usteer": "usteer"}),
 }
-BINARIES = {"odhcpd-ipv6only": "usr/sbin/odhcpd", "ustp": "sbin/ustpd", "usteer": "sbin/usteerd"}
+BINARIES = {"cake-autorate": "usr/lib/cake-autorate/cake-autorate.sh", "odhcpd-ipv6only": "usr/sbin/odhcpd", "ustp": "sbin/ustpd", "usteer": "sbin/usteerd"}
 HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 MAX_MEMBER = 16 * 1024 * 1024
@@ -230,7 +232,7 @@ def validate_matrix(matrix, recipes):
             require(key not in output_names, "Duplicate output artifact identity")
             output_names.add(key)
     require(seen_arch == set(EXPECTED_GROUPS), "Missing architecture group")
-    require(len(output_names) == 6, "Expected six architecture-specific APK artifacts")
+    require(len(output_names) == 7, "Expected seven architecture-specific APK artifacts")
     return groups
 
 
@@ -239,7 +241,7 @@ def validate_repo(root):
     pins = load_json(project_file(root, "sources/prepared-pins.json"))
     require(pins.get("schema") == 1 and pins.get("release") == RELEASE, "Wrong source manifest schema/release")
     entries = pins.get("recipes", {})
-    require(set(entries) == set(EXPECTED_PINS), "Expected exactly three prepared source records")
+    require(set(entries) == set(EXPECTED_PINS), "Expected exactly four prepared source records")
     recipes, archives = {}, set()
     for name, expected in EXPECTED_PINS.items():
         entry = entries[name]
@@ -283,7 +285,7 @@ def validate_repo(root):
     require(actual_archives == archives, "Unlisted or missing source archive")
     matrix = load_json(project_file(root, "build-matrix-25.12.6.json"))
     groups = validate_matrix(matrix, recipes)
-    return {"release": RELEASE, "source_manifest": pins, "groups": groups, "recipes": recipes, "artifact_count": 6}
+    return {"release": RELEASE, "source_manifest": pins, "groups": groups, "recipes": recipes, "artifact_count": 7}
 
 
 def self_test(root):
@@ -390,7 +392,7 @@ def main():
         elif args.json:
             print(json.dumps(result, indent=2))
         else:
-            print("Validated 3 pinned source trees and patch sets, 3 SDK groups and 6 distinct APK artifacts.")
+            print("Validated 4 pinned source trees and patch sets, 3 SDK groups and 7 distinct APK artifacts.")
     except (ValidationError, OSError, json.JSONDecodeError, tarfile.TarError, KeyError, TypeError) as error:
         print(f"Validation failed: {error}", file=sys.stderr)
         return 1

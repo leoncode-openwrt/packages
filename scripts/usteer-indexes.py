@@ -10,16 +10,15 @@ import releases
 
 
 def stage(arch, sdk):
-    if arch == 'x86_64':
-        return
     root = releases.ROOT
     lock = json.loads((root / 'release-lock.json').read_text())
     version = lock['release']
     releases.version(version)
     group = next(g for g in lock['groups'] if g['arch'] == arch)
     target = group['target']
-    if target not in ('mediatek/filogic', 'ramips/mt7621') or arch not in ('aarch64_cortex-a53', 'mipsel_24kc'):
-        raise ValueError('Unexpected WLAN target')
+    if (arch, target) not in {('x86_64', 'x86/64'), ('aarch64_cortex-a53', 'mediatek/filogic'),
+                               ('mipsel_24kc', 'ramips/mt7621')}:
+        raise ValueError('Unexpected package target')
     sums = group['checksums']
     releases.verify_signature(sums.encode(), group['checksums_signature'].encode())
     entries = {line.split()[1].lstrip('*'): line.split()[0] for line in sums.splitlines() if len(line.split()) == 2}
@@ -31,8 +30,11 @@ def stage(arch, sdk):
     if not key.is_file():
         raise ValueError('Review the OpenWrt release APK key before building')
     (dest / key.name).write_bytes(key.read_bytes())
-    for name, path in [('base', None), ('target', 'packages/packages.adb'), ('kmods', kmods)]:
-        url = f'{base}/targets/{target}/{path}' if path else f'{base}/packages/{arch}/base/packages.adb'
+    indexes = [('base', None), ('target', 'packages/packages.adb'), ('kmods', kmods)]
+    if arch == 'x86_64':
+        indexes.append(('packages', None))
+    for name, path in indexes:
+        url = f'{base}/targets/{target}/{path}' if path else f'{base}/packages/{arch}/{name}/packages.adb'
         data = releases.fetch(url)
         if path and hashlib.sha256(data).hexdigest() != entries[path]:
             raise ValueError('OpenWrt index digest mismatch')

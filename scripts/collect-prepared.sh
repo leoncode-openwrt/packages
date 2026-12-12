@@ -73,15 +73,29 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
                        test -x "$task_temp/extract-$task_name/usr/sbin/odhcpd-update" ;;
     esac
     task_elf="$task_temp/candidate/evidence/$task_name.elf.txt"
-    readelf -h -l -d "$task_temp/extract-$task_name/$task_binary" > "$task_elf"
-    case "$task_arch" in
-        x86_64) grep -q 'Machine:.*Advanced Micro Devices X86-64' "$task_elf" ;;
-        aarch64_cortex-a53) grep -q 'Machine:.*AArch64' "$task_elf" ;;
-        mipsel_24kc) grep -q 'Machine:.*MIPS' "$task_elf"
-                     grep -q 'Data:.*little endian' "$task_elf" ;;
-        *) exit 2 ;;
-    esac
-    grep -q '/lib/ld-musl-' "$task_elf"
+    if [[ $task_name == cake-autorate ]]; then
+        tree="$task_temp/extract-$task_name"
+        test -x "$tree/etc/init.d/cake-autorate-managed"
+        sh -n "$tree/etc/init.d/cake-autorate-managed"
+        for script in cake-autorate.sh defaults.sh lib.sh; do
+            bash -n "$tree/usr/lib/cake-autorate/$script"
+        done
+        bash -n "$tree/usr/share/cake-autorate/config.primary.sh.example"
+        test ! -e "$tree/etc/init.d/cake-autorate"
+        test ! -e "$tree/etc/cake-autorate/config.primary.sh"
+        test ! -e "$tree/root"
+        jq -e '["bash","fping","sqm-scripts"] - .info.depends == []' "$task_metadata" >/dev/null
+    else
+        readelf -h -l -d "$task_temp/extract-$task_name/$task_binary" > "$task_elf"
+        case "$task_arch" in
+            x86_64) grep -q 'Machine:.*Advanced Micro Devices X86-64' "$task_elf" ;;
+            aarch64_cortex-a53) grep -q 'Machine:.*AArch64' "$task_elf" ;;
+            mipsel_24kc) grep -q 'Machine:.*MIPS' "$task_elf"
+                         grep -q 'Data:.*little endian' "$task_elf" ;;
+            *) exit 2 ;;
+        esac
+        grep -q '/lib/ld-musl-' "$task_elf"
+    fi
     (cd "$task_temp/extract-$task_name" && find . -type f -exec sha256sum '{}' + | sort) \
         > "$task_temp/candidate/evidence/$task_name.payload-sha256.txt"
     cp "$task_package" "$task_temp/candidate/"
@@ -92,12 +106,14 @@ done < <(jq -r '.artifacts[] | [.name,.version,.binary] | @tsv' <<<"$task_group"
 runtime_repos=()
 mkdir "$task_temp/solver-keys"
 cp "$task_sdk/public-key.pem" "$task_temp/solver-keys/sdk.pem"
-if [[ $task_arch != x86_64 ]]; then
-    cp "$task_sdk"/usteer-indexes/openwrt-*.pem "$task_temp/solver-keys/"
-    for index in base target kmods; do
-        runtime_repos+=(--repository "$task_sdk/usteer-indexes/$index.adb")
-    done
+cp "$task_sdk"/usteer-indexes/openwrt-*.pem "$task_temp/solver-keys/"
+indexes=(base target kmods)
+if [[ $task_arch == x86_64 ]]; then
+    indexes+=(packages)
 fi
+for index in "${indexes[@]}"; do
+    runtime_repos+=(--repository "$task_sdk/usteer-indexes/$index.adb")
+done
 mkdir "$task_temp/root"
 # --simulate does not initialize a missing database, even with --initdb.
 # Initialize an EMPTY disposable database first; no packages or scripts run.

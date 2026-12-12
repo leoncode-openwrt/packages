@@ -44,7 +44,7 @@ def checked(data, digest):
         raise ValueError('Checksum mismatch')
     return data
 
-def unpack(archive, arch, target):
+def unpack(archive, arch, target, revision=4):
     """Read only regular immediate children; never extract archive paths."""
     with tarfile.open(archive) as tar:
         files = {}
@@ -60,7 +60,9 @@ def unpack(archive, arch, target):
                 files[name] = tar.extractfile(member).read()
         sums = checksums(files['SHA256SUMS'])
         packages = sorted(name for name in files if name.endswith('.apk'))
-        if len(packages) != 2:
+        needs_autorate = arch == 'x86_64' and revision >= 5
+        if len(packages) != 2 + int(needs_autorate) or sum(
+                name.startswith('cake-autorate-') for name in packages) != int(needs_autorate):
             raise ValueError('Incomplete architecture release')
         target.mkdir(parents=True)
         for name in packages + ['packages.adb', 'leoncode-packages.pem']:
@@ -89,7 +91,7 @@ def prepare(output, apk, key):
                 archive = download / f'LeonCode-openwrt-{version}-{arch}.tar.gz'
                 checked(archive.read_bytes(), sums[archive.name])
                 directory = output / version / arch / f'r{revision}'
-                packages = unpack(archive, arch, directory)
+                packages = unpack(archive, arch, directory, revision)
                 for name in packages + ['packages.adb']:
                     run(apk, 'verify', '--keys-dir', ROOT / 'keys', directory / name)
                 for name in packages:

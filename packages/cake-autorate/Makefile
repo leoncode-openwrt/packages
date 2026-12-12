@@ -1,0 +1,44 @@
+include $(TOPDIR)/rules.mk
+
+PKG_NAME:=cake-autorate
+PKG_VERSION:=2026.10.29~2ebb98c0
+PKG_RELEASE:=1
+PKG_SOURCE_DATE:=2026-10-29
+PKG_SOURCE_VERSION:=2ebb98c0b198f01994c9f04ca03bff3c5c9ff2a2
+PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.xz
+PKG_SOURCE_URL:=file://$(TOPDIR)/custom-distfiles
+PKG_HASH:=bfe9c01ba6aa45e4d5f26837de8103878395e3fc2191ee1020ee8e0583d49b72
+PKG_LICENSE:=GPL-2.0
+PKG_LICENSE_FILES:=LICENCE.md
+
+include $(INCLUDE_DIR)/package.mk
+
+define Package/cake-autorate
+  SECTION:=net
+  CATEGORY:=Network
+  TITLE:=Adaptive bandwidth control for CAKE (LeonCode)
+  URL:=https://github.com/leoncode-openwrt/cake-autorate
+  EXTRA_DEPENDS:=bash, fping, sqm-scripts
+endef
+
+define Package/cake-autorate/description
+ Adjust existing CAKE shapers using load and latency measurements.
+ Requires a user-provided profile before the managed service can start.
+endef
+
+define Build/Configure
+endef
+
+define Build/Compile
+endef
+
+define Package/cake-autorate/install
+	$(INSTALL_DIR) $(1)/usr/lib/cake-autorate $(1)/etc/init.d $(1)/usr/share/cake-autorate
+	$(INSTALL_BIN) $(PKG_BUILD_DIR)/cake-autorate.sh $(1)/usr/lib/cake-autorate/
+	$(INSTALL_DATA) $(PKG_BUILD_DIR)/defaults.sh $(PKG_BUILD_DIR)/lib.sh $(1)/usr/lib/cake-autorate/
+	$(INSTALL_DATA) $(PKG_BUILD_DIR)/config.primary.sh $(1)/usr/share/cake-autorate/config.primary.sh.example
+	$(INSTALL_DATA) $(PKG_BUILD_DIR)/LICENCE.md $(1)/usr/share/cake-autorate/
+	$(INSTALL_BIN) ./files/cake-autorate-managed.init $(1)/etc/init.d/cake-autorate-managed
+endef
+
+$(eval $(call BuildPackage,cake-autorate))

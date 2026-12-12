@@ -24,7 +24,8 @@ mkdir -p dist "$RUNNER_TEMP/release-keys"
 cp keys/leoncode-packages.pem "$RUNNER_TEMP/release-keys/"
 for arch in x86_64 aarch64_cortex-a53 mipsel_24kc; do
   dir="candidates/$arch"
-  test "$(find "$dir" -maxdepth 1 -name '*.apk' | wc -l)" -eq 2
+  expected=$(jq -er --arg arch "$arch" '.groups[] | select(.arch == $arch) | .artifacts | length' release-lock.json)
+  test "$(find "$dir" -maxdepth 1 -name '*.apk' | wc -l)" -eq "$expected"
   (cd "$dir" && sha256sum -c SHA256SUMS)
   mkdir "$RUNNER_TEMP/build-keys-$arch"
   cp "$dir/build-public-key.pem" "$RUNNER_TEMP/build-keys-$arch/"

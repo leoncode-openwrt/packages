@@ -12,7 +12,7 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://downloads.openwrt.org'
-RECIPE_REVISION = 4
+RECIPE_REVISION = 5
 AUTOMATIC_MINIMUM = (25, 12, 6)
 MANUAL_BACKFILLS = {'25.12.5'}
 

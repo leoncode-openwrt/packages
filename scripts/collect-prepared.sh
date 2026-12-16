@@ -76,6 +76,10 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
                 test -x "$task_temp/extract-$task_name/usr/libexec/usteer-wlan"
                 test -f "$task_temp/extract-$task_name/etc/hotplug.d/net/99-usteer-wlan"
                 for dep in iw nftables kmod-nft-bridge; do
+                    if [[ $task_arch == x86_64 ]]; then
+                        jq -e --arg d "$dep" 'all(.info.depends[]; startswith($d + ">=") | not)' "$task_metadata" >/dev/null
+                        continue
+                    fi
                     jq -e --arg d "$dep" 'any(.info.depends[]; startswith($d + ">="))' "$task_metadata" >/dev/null
                 done ;;
         odhcpd-ipv6only) test -x "$task_temp/extract-$task_name/etc/init.d/odhcpd"

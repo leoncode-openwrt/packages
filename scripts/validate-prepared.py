@@ -16,22 +16,22 @@ import tempfile
 RELEASE = "25.12.6"
 # Deliberate source changes require review of these pins, the manifests and tests.
 EXPECTED_PINS = {
-    "cake-autorate": ("leoncode-openwrt/cake-autorate", "5da5f328d10966d010b7b8493eca9718a826004c"),
-    "odhcpd-stable": ("openwrt/odhcpd", "5d7be43f8b9dec0eb47e245cfab81108bb131273"),
-    "ustp": ("leoncode-openwrt/ustp", "8d50cbac0c54f936dbcc47985957827d6e03a6de"),
-    "usteer": ("leoncode-openwrt/usteer", "80b47059c6c860672f48dfa0c3fc3d1f8963d10e"),
+    "cake-autorate": ("leoncode-openwrt/cake-autorate", "2dfa4c8287770d77ae2aa2b6ffb879d0f0f60a25"),
+    "odhcpd-stable": ("openwrt/odhcpd", "2ff11d6b41d2bd53e6d5a2336694438e9b0e33a0"),
+    "ustp": ("leoncode-openwrt/ustp", "15208e0f8340568f424b31250c133b6645c5849c"),
+    "usteer": ("leoncode-openwrt/usteer", "dee346ea05f244521849589cdfba1dde91580c0d"),
 }
 EXPECTED_PATCHES = {
     "cake-autorate": {},
     "odhcpd-stable": {
         "999-dns-rewrite-relay-search-domains.patch":
-            "92909f8647ff8f53ee13185452ce5070b0df4a5246c7c4ab486f60e2e82e92d7",
+            "673ffdfdc42e068dccd41a2e84a55a80bf5f672e6b199ba5fbd5832aa90b8410",
     },
     "ustp": {},
     "usteer": {},
 }
 EXPECTED_GROUPS = {
-    "x86_64": ("x86_64", "x86/64", {"odhcpd": "odhcpd-stable", "ustp": "ustp", "cake-autorate": "cake-autorate"}),
+    "x86_64": ("x86_64", "x86/64", {"odhcpd": "odhcpd-stable", "ustp": "ustp", "cake-autorate": "cake-autorate", "usteer": "usteer"}),
     "aarch64_cortex-a53": ("aarch64_cortex-a53", "mediatek/filogic", {"ustp": "ustp", "usteer": "usteer"}),
     "mipsel_24kc": ("mipsel_24kc", "ramips/mt7621", {"ustp": "ustp", "usteer": "usteer"}),
 }
@@ -235,7 +235,7 @@ def validate_matrix(matrix, recipes):
             require(key not in output_names, "Duplicate output artifact identity")
             output_names.add(key)
     require(seen_arch == set(EXPECTED_GROUPS), "Missing architecture group")
-    require(len(output_names) == 9, "Expected nine architecture-specific APK artifacts")
+    require(len(output_names) == 10, "Expected ten architecture-specific APK artifacts")
     return groups
 
 
@@ -288,7 +288,7 @@ def validate_repo(root):
     require(actual_archives == archives, "Unlisted or missing source archive")
     matrix = load_json(project_file(root, "build-matrix-25.12.6.json"))
     groups = validate_matrix(matrix, recipes)
-    return {"release": RELEASE, "source_manifest": pins, "groups": groups, "recipes": recipes, "artifact_count": 9}
+    return {"release": RELEASE, "source_manifest": pins, "groups": groups, "recipes": recipes, "artifact_count": 10}
 
 
 def self_test(root):
@@ -395,7 +395,7 @@ def main():
         elif args.json:
             print(json.dumps(result, indent=2))
         else:
-            print("Validated 4 pinned source trees and patch sets, 3 SDK groups and 9 distinct APK artifacts.")
+            print("Validated 4 pinned source trees and patch sets, 3 SDK groups and 10 distinct APK artifacts.")
     except (ValidationError, OSError, json.JSONDecodeError, tarfile.TarError, KeyError, TypeError) as error:
         print(f"Validation failed: {error}", file=sys.stderr)
         return 1

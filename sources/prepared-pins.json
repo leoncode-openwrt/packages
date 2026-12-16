@@ -4,16 +4,16 @@
   "recipes": {
     "odhcpd-stable": {
       "repository": "openwrt/odhcpd",
-      "commit": "5d7be43f8b9dec0eb47e245cfab81108bb131273",
-      "git_tree": "5d9c0b8092cbc2862bb4272a044f341e070d8564",
-      "archive": "odhcpd-2026.06.29~5d7be43f.tar.gz",
-      "sha256": "0f86bd88681dfeeb0c19b2944df400c298f5ec0917a00805f346770af0f2788e",
-      "source_root": "odhcpd-2026.06.29~5d7be43f",
+      "commit": "2ff11d6b41d2bd53e6d5a2336694438e9b0e33a0",
+      "git_tree": "fe0d44e1bfb3b30e17ffe17dbed9746a98d402aa",
+      "archive": "odhcpd-2026.12.16~2ff11d6b.tar.gz",
+      "sha256": "63f94488effa11054f86b3253a96e9e1aa0e664f0b345a4c9c02fc3ea921ccb0",
+      "source_root": "odhcpd-2026.12.16~2ff11d6b",
       "patches": [
         {
           "path": "packages/odhcpd-stable/patches/999-dns-rewrite-relay-search-domains.patch",
-          "sha256": "92909f8647ff8f53ee13185452ce5070b0df4a5246c7c4ab486f60e2e82e92d7",
-          "provenance": "Archived deployed DNSSL backport; artifacts/odhcpd-dnssl-rewrite/openwrt-25.12.5-x86_64/999-dns-rewrite-relay-search-domains.patch"
+          "sha256": "673ffdfdc42e068dccd41a2e84a55a80bf5f672e6b199ba5fbd5832aa90b8410",
+          "provenance": "LeonCode relay search-domain changes on OpenWrt 2ff11d6b41d2bd53e6d5a2336694438e9b0e33a0"
         }
       ],
       "provenance": {
@@ -22,11 +22,11 @@
     },
     "usteer": {
       "repository": "leoncode-openwrt/usteer",
-      "commit": "80b47059c6c860672f48dfa0c3fc3d1f8963d10e",
-      "git_tree": "ee570728436291c980ca64148b81800344096425",
-      "archive": "usteer-2026.09.07-80b47059c6c860672f48dfa0c3fc3d1f8963d10e.tar.xz",
-      "sha256": "47dfcbc9ac278b6185ebf160ad28bf2faee20a7769f7d07c665053c062c3d4db",
-      "source_root": "usteer-2026.09.07",
+      "commit": "dee346ea05f244521849589cdfba1dde91580c0d",
+      "git_tree": "735676b9e5e525594cd6a5b258a5f1870e0a2be1",
+      "archive": "usteer-2026.12.16-dee346ea05f244521849589cdfba1dde91580c0d.tar.xz",
+      "sha256": "e9b48c6ff0540a04b38eb0b08f60dc26b6e624770b6be369210b8d9cc55801cc",
+      "source_root": "usteer-2026.12.16",
       "patches": [],
       "provenance": {
         "type": "public_commit"
@@ -34,11 +34,11 @@
     },
     "ustp": {
       "repository": "leoncode-openwrt/ustp",
-      "commit": "8d50cbac0c54f936dbcc47985957827d6e03a6de",
-      "git_tree": "35a42e234cac7d2e3bbd9e4291c3ad4c506be419",
-      "archive": "ustp-2026.09.07~8d50cbac.tar.xz",
-      "sha256": "943aa57c23cf582f5d853ec453d259dc2fba5a87a0dea4a40bfb0da7ad30f5d8",
-      "source_root": "ustp-2026.09.07~8d50cbac",
+      "commit": "15208e0f8340568f424b31250c133b6645c5849c",
+      "git_tree": "e59e083fdbe02d7ca4e5060e7f2ef1a8b2262741",
+      "archive": "ustp-2026.12.16~15208e0f.tar.xz",
+      "sha256": "87f4db97db66c933843d65659b39c97125b93b488893db599fb93bf4d754987b",
+      "source_root": "ustp-2026.12.16~15208e0f",
       "patches": [],
       "provenance": {
         "type": "public_commit"
@@ -46,11 +46,11 @@
     },
     "cake-autorate": {
       "repository": "leoncode-openwrt/cake-autorate",
-      "commit": "5da5f328d10966d010b7b8493eca9718a826004c",
-      "git_tree": "5ed65e96991d395c26d67f398916de49557ca424",
-      "archive": "cake-autorate-2026.12.12.1~5da5f328.tar.xz",
-      "sha256": "db10b6812972a3ff6fedca2fe1c1fb6fc73269fff9599ce5bef69bba4bc44a7e",
-      "source_root": "cake-autorate-2026.12.12.1~5da5f328",
+      "commit": "2dfa4c8287770d77ae2aa2b6ffb879d0f0f60a25",
+      "git_tree": "b0015c7b0cdf1aa213ffbe45573ef51983f09e3e",
+      "archive": "cake-autorate-2026.12.16~2dfa4c82.tar.xz",
+      "sha256": "decb77dceaf4d565a7ea5dd20bb38c2eb23638071e2b4c2e731ff5e2e96bf1e5",
+      "source_root": "cake-autorate-2026.12.16~2dfa4c82",
       "patches": [],
       "provenance": {
         "type": "public_commit"

@@ -25,6 +25,15 @@ The reviewed source subtree is pinned in sources/luci-crowdsec.json.
 After copying the exact git archive of the upstream commit into packages/luci-app-crowdsec, run python3 scripts/pin-crowdsec.py FULL_COMMIT
 and advance the package and feed revisions before release.
 
+## odhcpd defaults
+
+Feed revision 10 ships odhcpd-ipv6only r2 with the same daemon as r1.
+The UCI defaults script drops obsolete `dhcp.odhcpd.leasefile`,
+`dhcp.odhcpd.leasetrigger` and `dhcp.lan.ra_useleasetime` on upgrade.
+It preserves the dnsmasq lease file and existing LAN modes. New LAN sections
+receive the usual defaults. Relay mode needs no local lease directory.
+The migration only runs when the OpenWrt UCI defaults script is executed.
+
 ## CAKE Autorate
 
 Feed revision 5 adds a router package from the pinned LeonCode source tree.

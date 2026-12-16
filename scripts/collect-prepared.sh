@@ -83,7 +83,11 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
                     jq -e --arg d "$dep" 'any(.info.depends[]; startswith($d + ">="))' "$task_metadata" >/dev/null
                 done ;;
         odhcpd-ipv6only) test -x "$task_temp/extract-$task_name/etc/init.d/odhcpd"
-                       test -x "$task_temp/extract-$task_name/usr/sbin/odhcpd-update" ;;
+                       test -x "$task_temp/extract-$task_name/usr/sbin/odhcpd-update"
+                       defaults="$task_temp/extract-$task_name/etc/uci-defaults/15_odhcpd"
+                       test -x "$defaults"
+                       sh -n "$defaults"
+                       cmp "$task_repo/packages/odhcpd-stable/files/odhcpd.defaults" "$defaults" ;;
     esac
     task_elf="$task_temp/candidate/evidence/$task_name.elf.txt"
     if [[ $task_name == luci-i18n-crowdsec-de ]]; then

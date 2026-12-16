@@ -8,7 +8,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=odhcpd
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 # Upstream tree plus the rebased DNSSL backport in patches/.
 # Preload the verified archive into SDK dl/ or custom-distfiles/; no remote fallback.

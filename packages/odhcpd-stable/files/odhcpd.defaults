@@ -43,11 +43,16 @@ pio_folder_migrate() {
 	done
 }
 
+# Only retire the old odhcpd keys. dnsmasq owns a separate leasefile.
+commit=0
+for key in dhcp.odhcpd.leasefile dhcp.odhcpd.leasetrigger dhcp.lan.ra_useleasetime; do
+	if uci -q get "$key" >/dev/null; then
+		uci delete "$key" || exit 1
+		commit=1
+	fi
+done
+
 if [ -n "$(uci -q get dhcp.odhcpd)" ]; then
-	local commit hostsfile piodir piofolder
-
-	commit=0
-
 	piodir=$(uci -q get dhcp.odhcpd.piodir)
 	if [ -z "$piodir" ]; then
 		piodir=/tmp/odhcpd-piodir
@@ -77,13 +82,9 @@ if [ -n "$(uci -q get dhcp.odhcpd)" ]; then
 		commit=1
 	fi
 
-	if [ "$(uci -q get dhcp.odhcpd.leasefile)" == "/tmp/hosts/odhcpd" ]; then
-		uci set dhcp.odhcpd.leasefile=/tmp/odhcpd.leases
-		commit=1
+	if [ "$commit" -eq 1 ]; then
+		uci commit dhcp || exit 1
 	fi
-
-	[ "$commit" -eq 1 ] && uci commit dhcp
-
 	exit 0
 fi
 
@@ -110,7 +111,7 @@ case "$protocol" in
 	;;
 esac
 
-uci -q get dhcp.lan || {
+uci -q get dhcp.lan >/dev/null || {
 uci batch <<EOF
 set dhcp.lan=dhcp
 set dhcp.lan.interface='lan'
@@ -121,19 +122,23 @@ set dhcp.lan.domain='lan'
 EOF
 }
 
+# Preserve configured modes, including an existing IPv6 relay.
+uci -q get dhcp.lan.dhcpv4 >/dev/null || uci set dhcp.lan.dhcpv4="$V4MODE"
+uci -q get dhcp.lan.dhcpv6 >/dev/null || uci set dhcp.lan.dhcpv6="$V6MODE"
+uci -q get dhcp.lan.ra >/dev/null || {
 uci batch <<EOF
-set dhcp.odhcpd=odhcpd
-set dhcp.odhcpd.maindhcp=$ODHCPDONLY
-set dhcp.odhcpd.leasefile=/tmp/odhcpd.leases
-set dhcp.odhcpd.leasetrigger=/usr/sbin/odhcpd-update
-set dhcp.odhcpd.loglevel=4
-set dhcp.odhcpd.piodir=/tmp/odhcpd-piodir
-set dhcp.odhcpd.hostsdir=/tmp/hosts
-set dhcp.lan.dhcpv4=$V4MODE
-set dhcp.lan.dhcpv6=$V6MODE
 set dhcp.lan.ra=$V6MODE
 set dhcp.lan.ra_slaac=1
 add_list dhcp.lan.ra_flags=managed-config
 add_list dhcp.lan.ra_flags=other-config
+EOF
+}
+
+uci batch <<EOF
+set dhcp.odhcpd=odhcpd
+set dhcp.odhcpd.maindhcp=$ODHCPDONLY
+set dhcp.odhcpd.loglevel=4
+set dhcp.odhcpd.piodir=/tmp/odhcpd-piodir
+set dhcp.odhcpd.hostsdir=/tmp/hosts
 commit dhcp
 EOF

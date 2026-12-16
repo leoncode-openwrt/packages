@@ -37,6 +37,11 @@
           "name": "luci-app-crowdsec",
           "version": "1.0.0-r2",
           "binary": "usr/libexec/rpcd/luci.crowdsec"
+        },
+        {
+          "name": "luci-i18n-crowdsec-de",
+          "version": "1.0.0-r2",
+          "binary": "usr/lib/lua/luci/i18n/crowdsec.de.lmo"
         }
       ]
     },

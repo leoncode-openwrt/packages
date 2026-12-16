@@ -62,8 +62,9 @@ def unpack(archive, arch, target, revision=4):
         packages = sorted(name for name in files if name.endswith('.apk'))
         needs_autorate = arch == 'x86_64' and revision >= 5
         needs_luci = arch == 'x86_64' and revision >= 8
-        if (len(packages) != 2 + int(needs_autorate) + int(needs_luci)
+        if (len(packages) != 2 + int(needs_autorate) + 2 * int(needs_luci)
                 or sum(name.startswith('cake-autorate-') for name in packages) != int(needs_autorate)
+                or sum(name.startswith('luci-i18n-crowdsec-de-') for name in packages) != int(needs_luci)
                 or sum(bool(re.fullmatch(r'luci-app-crowdsec-[0-9][^/]*\.apk', name))
                        for name in packages) != int(needs_luci)):
             raise ValueError('Incomplete architecture release')

@@ -53,7 +53,7 @@ LeonCode custom packages for OpenWrt $RELEASE.
 All three SDK builds and source regression suites passed. Each architecture
 archive includes signed APKs, its signed index, checksums and evidence.
 The x86_64 feed includes cake-autorate with a separate, opt-in service.
-The x86_64 feed includes luci-app-crowdsec under Status → CrowdSec.
+The x86_64 feed includes luci-app-crowdsec under Status → CrowdSec and optional luci-i18n-crowdsec-de.
 The build-input archive and release lock identify the exact sources and SDKs.
 
 These are package releases, not firmware images or device upgrade approval.

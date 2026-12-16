@@ -60,6 +60,7 @@ start_service
                 if include:
                     files['cake-autorate-1.apk'] = b'cake'
                 if rev == 8:
+                    files['luci-i18n-crowdsec-de-1.0.0-r2.apk'] = b'de'
                     files['luci-app-crowdsec-1.0.0-r2.apk'] = b'crowdsec'
                 files['SHA256SUMS'] = ''.join(hashlib.sha256(data).hexdigest() + '  ' + name + '\n'
                                                for name, data in files.items()).encode()
@@ -69,7 +70,7 @@ start_service
                         info.size = len(data)
                         tar.addfile(info, io.BytesIO(data))
                 if ok:
-                    self.assertEqual(len(pages.unpack(archive, arch, target, rev)), 2 + int(include) + int(rev == 8))
+                    self.assertEqual(len(pages.unpack(archive, arch, target, rev)), 2 + int(include) + 2 * int(rev == 8))
                 else:
                     with self.assertRaises(ValueError):
                         pages.unpack(archive, arch, target, rev)

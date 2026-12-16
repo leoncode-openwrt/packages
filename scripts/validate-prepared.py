@@ -35,7 +35,7 @@ EXPECTED_GROUPS = {
     "aarch64_cortex-a53": ("aarch64_cortex-a53", "mediatek/filogic", {"ustp": "ustp", "usteer": "usteer"}),
     "mipsel_24kc": ("mipsel_24kc", "ramips/mt7621", {"ustp": "ustp", "usteer": "usteer"}),
 }
-BINARIES = {"luci-app-crowdsec": "usr/libexec/rpcd/luci.crowdsec", "cake-autorate": "usr/lib/cake-autorate/cake-autorate.sh", "odhcpd-ipv6only": "usr/sbin/odhcpd", "ustp": "sbin/ustpd", "usteer": "sbin/usteerd"}
+BINARIES = {"luci-i18n-crowdsec-de": "usr/lib/lua/luci/i18n/crowdsec.de.lmo", "luci-app-crowdsec": "usr/libexec/rpcd/luci.crowdsec", "cake-autorate": "usr/lib/cake-autorate/cake-autorate.sh", "odhcpd-ipv6only": "usr/sbin/odhcpd", "ustp": "sbin/ustpd", "usteer": "sbin/usteerd"}
 HEX40 = re.compile(r"[0-9a-f]{40}\Z")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 MAX_MEMBER = 16 * 1024 * 1024
@@ -221,7 +221,7 @@ def validate_matrix(matrix, recipes):
         require(set(group["packages"]) == set(expected), "Package selection differs from recipes")
         # Built from pinned in-tree Go sources alongside the SDK recipes.
         if arch == "x86_64":
-            expected["luci-app-crowdsec"] = {"version": "1.0.0-r2"}
+            expected["luci-i18n-crowdsec-de"] = expected["luci-app-crowdsec"] = {"version": "1.0.0-r2"}
         artifacts = group.get("artifacts")
         require(isinstance(artifacts, list) and len(artifacts) == len(expected), "Wrong artifact count")
         names = set()
@@ -235,7 +235,7 @@ def validate_matrix(matrix, recipes):
             require(key not in output_names, "Duplicate output artifact identity")
             output_names.add(key)
     require(seen_arch == set(EXPECTED_GROUPS), "Missing architecture group")
-    require(len(output_names) == 8, "Expected eight architecture-specific APK artifacts")
+    require(len(output_names) == 9, "Expected nine architecture-specific APK artifacts")
     return groups
 
 
@@ -288,7 +288,7 @@ def validate_repo(root):
     require(actual_archives == archives, "Unlisted or missing source archive")
     matrix = load_json(project_file(root, "build-matrix-25.12.6.json"))
     groups = validate_matrix(matrix, recipes)
-    return {"release": RELEASE, "source_manifest": pins, "groups": groups, "recipes": recipes, "artifact_count": 8}
+    return {"release": RELEASE, "source_manifest": pins, "groups": groups, "recipes": recipes, "artifact_count": 9}
 
 
 def self_test(root):
@@ -395,7 +395,7 @@ def main():
         elif args.json:
             print(json.dumps(result, indent=2))
         else:
-            print("Validated 4 pinned source trees and patch sets, 3 SDK groups and 8 distinct APK artifacts.")
+            print("Validated 4 pinned source trees and patch sets, 3 SDK groups and 9 distinct APK artifacts.")
     except (ValidationError, OSError, json.JSONDecodeError, tarfile.TarError, KeyError, TypeError) as error:
         print(f"Validation failed: {error}", file=sys.stderr)
         return 1

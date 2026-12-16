@@ -87,7 +87,7 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
     esac
     task_elf="$task_temp/candidate/evidence/$task_name.elf.txt"
     if [[ $task_name == luci-i18n-crowdsec-de ]]; then
-        grep -aq 'Sperrliste' "$task_temp/extract-$task_name/$task_binary"
+        python3 "$task_repo/packages/luci-app-crowdsec/tests/catalog.py" "$task_temp/extract-$task_name/$task_binary"
     elif [[ $task_name == cake-autorate ]]; then
         tree="$task_temp/extract-$task_name"
         test -x "$tree/etc/init.d/cake-autorate-managed"

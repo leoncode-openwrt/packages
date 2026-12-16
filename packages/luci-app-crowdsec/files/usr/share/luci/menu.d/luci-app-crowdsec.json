@@ -1,0 +1,7 @@
+{
+ "admin/status/crowdsec": {
+  "title": "CrowdSec", "order": 85,
+  "action": {"type":"view","path":"crowdsec"},
+  "depends": {"acl":["luci-app-crowdsec"]}
+ }
+}

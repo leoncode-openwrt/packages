@@ -35,7 +35,7 @@ also updates decisions, alerts and Central API connectivity.
 
 ## Development
 
-Run `go test ./...` and `./build.sh` with Go, a C compiler, curl, Docker
+Run `go test ./...` and `./build.sh` with Go, Python 3, a C compiler, curl, Docker
 and a SHA-256 utility. Local APKs under dist are unsigned. The feed
 uses its verified SDK APK tool with fakeroot and signs in a separate job.
 The build verifies the pinned upstream LuCI translation compiler sources.

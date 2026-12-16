@@ -19,6 +19,9 @@ def run(*cmd, **kwargs):
 
 def main():
     checked = v.validate_repo(ROOT)
+    app = json.loads((ROOT / 'sources/luci-crowdsec.json').read_text())
+    run('python3', 'scripts/pin-crowdsec.py', cwd=ROOT)
+    run('python3', 'scripts/pin-crowdsec.py', app['commit'], cwd=ROOT)
     organization = json.loads((ROOT / 'sources/organization-pins.json').read_text())
     with tempfile.TemporaryDirectory() as temporary:
         tmp = Path(temporary)

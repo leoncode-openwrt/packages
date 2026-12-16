@@ -32,7 +32,7 @@ def stage(arch, sdk):
     (dest / key.name).write_bytes(key.read_bytes())
     indexes = [('base', None), ('target', 'packages/packages.adb'), ('kmods', kmods)]
     if arch == 'x86_64':
-        indexes.append(('packages', None))
+        indexes.extend([('packages', None), ('luci', None)])
     for name, path in indexes:
         url = f'{base}/targets/{target}/{path}' if path else f'{base}/packages/{arch}/{name}/packages.adb'
         data = releases.fetch(url)

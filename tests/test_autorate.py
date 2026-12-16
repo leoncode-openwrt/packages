@@ -49,7 +49,8 @@ start_service
             self.assertIn('stderr 1', active.stdout.splitlines())
 
     def test_archived_and_current_feeds(self):
-        for arch, rev, include, ok in [('x86_64', 8, True, True), ('x86_64', 4, False, True), ('x86_64', 5, True, True),
+        for arch, rev, include, ok in [('x86_64', 4, False, True), ('x86_64', 5, True, True),
+                                        ('x86_64', 8, True, True), ('x86_64', 9, True, True), ('x86_64', 10, True, False),
                                         ('x86_64', 5, False, False), ('mipsel_24kc', 5, True, False)]:
             with self.subTest(arch=arch, revision=rev, include=include), tempfile.TemporaryDirectory() as tmp:
                 archive = Path(tmp) / 'feed.tar'
@@ -60,6 +61,9 @@ start_service
                     files['usteer-1.apk'] = b'usteer'
                 if include:
                     files['cake-autorate-1.apk'] = b'cake'
+                if rev == 9:
+                    files['luci-i18n-crowdsec-de-1.0.0-r2.apk'] = b'de'
+                    files['luci-app-crowdsec-1.0.0-r2.apk'] = b'crowdsec'
                 files['SHA256SUMS'] = ''.join(hashlib.sha256(data).hexdigest() + '  ' + name + '\n'
                                                for name, data in files.items()).encode()
                 with tarfile.open(archive, 'w') as tar:
@@ -68,7 +72,7 @@ start_service
                         info.size = len(data)
                         tar.addfile(info, io.BytesIO(data))
                 if ok:
-                    self.assertEqual(len(pages.unpack(archive, arch, target, rev)), 2 + int(include) + int(rev >= 8))
+                    self.assertEqual(len(pages.unpack(archive, arch, target, rev)), 2 + int(include) + int(rev >= 8) + 2 * int(rev == 9))
                 else:
                     with self.assertRaises(ValueError):
                         pages.unpack(archive, arch, target, rev)

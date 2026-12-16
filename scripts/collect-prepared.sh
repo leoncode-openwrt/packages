@@ -55,10 +55,19 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
     jq -e --arg name "$task_name" --arg version "$task_version" --arg arch "$task_apk_arch" \
         '.info.name == $name and .info.version == $version and .info.arch == $arch' \
         "$task_metadata" >/dev/null
+    if [[ $task_name == luci-* ]]; then
+        jq -e 'all(.paths[] | (.acl, .files[]?.acl); .user=="root" and .group=="root")' "$task_metadata" >/dev/null
+    fi
     mkdir "$task_temp/extract-$task_name"
     "$task_apk" extract --keys-dir "$task_temp/keys" --no-chown \
         --destination "$task_temp/extract-$task_name" "$task_package"
-    [[ -x "$task_temp/extract-$task_name/$task_binary" ]]
+    if [[ $task_name == luci-i18n-crowdsec-de ]]; then
+        test -s "$task_temp/extract-$task_name/$task_binary"
+        test "$(find "$task_temp/extract-$task_name" -type f | wc -l)" -eq 1
+        jq -e --arg v "$task_version" '(.info.depends | sort) == [("luci-app-crowdsec=" + $v),"luci-i18n-base-de"] and (.scripts == null)' "$task_metadata" >/dev/null
+    else
+        test -x "$task_temp/extract-$task_name/$task_binary"
+    fi
     [[ -z $(find "$task_temp/extract-$task_name" -name '*.ko' -o -iname '*private*key*') ]]
     case "$task_name" in
         ustp) test -x "$task_temp/extract-$task_name/etc/init.d/ustpd" ;;
@@ -77,7 +86,9 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
                        test -x "$task_temp/extract-$task_name/usr/sbin/odhcpd-update" ;;
     esac
     task_elf="$task_temp/candidate/evidence/$task_name.elf.txt"
-    if [[ $task_name == cake-autorate ]]; then
+    if [[ $task_name == luci-i18n-crowdsec-de ]]; then
+        python3 "$task_repo/packages/luci-app-crowdsec/tests/catalog.py" "$task_temp/extract-$task_name/$task_binary"
+    elif [[ $task_name == cake-autorate ]]; then
         tree="$task_temp/extract-$task_name"
         test -x "$tree/etc/init.d/cake-autorate-managed"
         sh -n "$tree/etc/init.d/cake-autorate-managed"
@@ -102,7 +113,18 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
                          grep -q 'Data:.*little endian' "$task_elf" ;;
             *) exit 2 ;;
         esac
-        grep -q '/lib/ld-musl-' "$task_elf"
+        if [[ $task_name == luci-app-crowdsec ]]; then
+            if grep -Eq 'INTERP|NEEDED' "$task_elf"; then exit 1; fi
+            tree="$task_temp/extract-$task_name"
+            test "$(find "$tree" -type f | wc -l)" -eq 4
+            for file in usr/share/luci/menu.d/luci-app-crowdsec.json usr/share/rpcd/acl.d/luci-app-crowdsec.json www/luci-static/resources/view/crowdsec.js; do
+                cmp "$tree/$file" "$task_repo/packages/$task_name/files/$file"
+            done
+            jq -e '.info.depends == ["luci-base"] and (.scripts | keys) == ["post-deinstall","post-install","post-upgrade"]' "$task_metadata" >/dev/null
+            "$tree/$task_binary" list | jq -e 'has("blocks") and has("alerts")' >/dev/null
+        else
+            grep -q '/lib/ld-musl-' "$task_elf"
+        fi
     fi
     (cd "$task_temp/extract-$task_name" && find . -type f -exec sha256sum '{}' + | sort) \
         > "$task_temp/candidate/evidence/$task_name.payload-sha256.txt"
@@ -117,7 +139,7 @@ cp "$task_sdk/public-key.pem" "$task_temp/solver-keys/sdk.pem"
 cp "$task_sdk"/usteer-indexes/openwrt-*.pem "$task_temp/solver-keys/"
 indexes=(base target kmods)
 if [[ $task_arch == x86_64 ]]; then
-    indexes+=(packages)
+    indexes+=(packages luci)
 fi
 for index in "${indexes[@]}"; do
     runtime_repos+=(--repository "$task_sdk/usteer-indexes/$index.adb")

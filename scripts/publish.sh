@@ -44,7 +44,7 @@ for arch in x86_64 aarch64_cortex-a53 mipsel_24kc; do
   (cd "$dir" && sha256sum ./*.apk packages.adb leoncode-packages.pem verification.json > SHA256SUMS)
   tar -czf "dist/LeonCode-openwrt-$RELEASE-$arch.tar.gz" -C candidates "$arch"
 done
-cp release-lock.json sources/organization-pins.json keys/leoncode-packages.pem keys/LEONCODE_KEY_SHA256 dist/
+cp release-lock.json sources/luci-crowdsec.json sources/organization-pins.json keys/leoncode-packages.pem keys/LEONCODE_KEY_SHA256 dist/
 git archive --format=tar.gz HEAD > dist/LeonCode-build-inputs.tar.gz
 (cd dist && sha256sum * > SHA256SUMS)
 cat > dist-notes.md <<EOF
@@ -53,6 +53,7 @@ LeonCode custom packages for OpenWrt $RELEASE.
 All three SDK builds and source regression suites passed. Each architecture
 archive includes signed APKs, its signed index, checksums and evidence.
 The x86_64 feed includes cake-autorate with a separate, opt-in service.
+The x86_64 feed includes luci-app-crowdsec under Status → CrowdSec and optional luci-i18n-crowdsec-de.
 The build-input archive and release lock identify the exact sources and SDKs.
 
 These are package releases, not firmware images or device upgrade approval.

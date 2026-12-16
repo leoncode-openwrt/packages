@@ -9,6 +9,21 @@ This is an independent packaging repository. Sources remain reviewable upstream 
 | [usteer](https://github.com/leoncode-openwrt/usteer) | `main` | usteer / x86_64, aarch64_cortex-a53, mipsel_24kc |
 | [odhcpd](https://github.com/leoncode-openwrt/odhcpd) | `main` | odhcpd-ipv6only / x86_64 |
 | [cake-autorate](https://github.com/leoncode-openwrt/cake-autorate) | `master` | cake-autorate / x86_64 |
+| [luci-app-crowdsec](https://github.com/leoncode-openwrt/luci-app-crowdsec) | `main` | luci-app-crowdsec, luci-i18n-crowdsec-de / x86_64 |
+
+## LuCI CrowdSec
+
+Revision 9 adds [luci-app-crowdsec](packages/luci-app-crowdsec) for x86_64.
+Install `luci-i18n-crowdsec-de` for German translations. The English view under Status → CrowdSec uses the local CrowdSec CLI,
+nftables counters and GeoLite2 database. Administrative users can add and
+remove decisions. The app does not configure the engine or firewall.
+Check the engine and bouncer configuration before use. Some OpenWrt builds
+ship both packages with a conflicting /etc/config/crowdsec file.
+
+The SDK APK tool packages the static Go helper and three LuCI files.
+The reviewed source subtree is pinned in sources/luci-crowdsec.json.
+After copying the exact git archive of the upstream commit into packages/luci-app-crowdsec, run python3 scripts/pin-crowdsec.py FULL_COMMIT
+and advance the package and feed revisions before release.
 
 ## CAKE Autorate
 
@@ -64,7 +79,7 @@ OpenWrt 25.12.5 is additionally allowed as an explicitly requested manual backfi
 Future incompatible SDKs fail validation instead of publishing partial packages.
 
 Each release verifies the signed OpenWrt SDK checksum lists, runs regression tests,
-builds all seven APKs, checks metadata, ELF architecture or shell payloads and dependencies, then
+builds all ten APKs, checks metadata, ELF architecture or shell payloads and dependencies, then
 signs packages and one aggregate index per architecture. All targets must pass.
 [GitHub Releases](https://github.com/leoncode-openwrt/packages/releases) contains
 architecture archives, source and SDK manifests, checksums and validation evidence.

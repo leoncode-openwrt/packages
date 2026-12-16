@@ -62,10 +62,13 @@ def unpack(archive, arch, target, revision=4):
         packages = sorted(name for name in files if name.endswith('.apk'))
         needs_autorate = arch == 'x86_64' and revision >= 5
         router_usteer = arch == 'x86_64' and revision >= 8
-        if router_usteer and sum(name.startswith('usteer-') for name in packages) != 1:
-            raise ValueError('Missing router usteer')
-        if len(packages) != 2 + int(needs_autorate) + int(router_usteer) or sum(
-                name.startswith('cake-autorate-') for name in packages) != int(needs_autorate):
+        needs_luci = arch == 'x86_64' and revision >= 9
+        if (len(packages) != 2 + int(needs_autorate) + int(router_usteer) + 2 * int(needs_luci)
+                or (router_usteer and sum(name.startswith('usteer-') for name in packages) != 1)
+                or sum(name.startswith('cake-autorate-') for name in packages) != int(needs_autorate)
+                or sum(name.startswith('luci-i18n-crowdsec-de-') for name in packages) != int(needs_luci)
+                or sum(bool(re.fullmatch(r'luci-app-crowdsec-[0-9][^/]*\.apk', name))
+                       for name in packages) != int(needs_luci)):
             raise ValueError('Incomplete architecture release')
         target.mkdir(parents=True)
         for name in packages + ['packages.adb', 'leoncode-packages.pem']:

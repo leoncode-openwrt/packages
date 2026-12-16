@@ -102,6 +102,8 @@ def inputs(repo, sdk, group, checked):
         for subdir in ("dl", "custom-distfiles"):
             path = v.project_file(sdk, subdir + "/" + source["archive"])
             v.require(sha(path) == source["sha256"], f"Staged source archive changed: {recipe}/{subdir}")
+    if group["arch"] == "x86_64":
+        result["luci_crowdsec"] = files(repo / "packages/luci-app-crowdsec")
     return result
 
 

@@ -51,4 +51,8 @@ python3 "$task_repo/scripts/sdk-provenance.py" begin "$task_arch" "$task_sdk"
 while IFS= read -r task_name; do
     make "package/$task_name/compile" -j1 V=s
 done < <(jq -r '.recipes | keys[]' <<<"$task_group")
+if [[ $task_arch == x86_64 ]]; then
+    python3 "$task_repo/scripts/pin-crowdsec.py"
+    SDK_APK="$task_sdk/staging_dir/host/bin/apk" "$task_repo/packages/luci-app-crowdsec/build.sh" "$task_sdk/bin"
+fi
 python3 "$task_repo/scripts/sdk-provenance.py" finish "$task_arch" "$task_sdk"

@@ -61,7 +61,10 @@ def unpack(archive, arch, target, revision=4):
         sums = checksums(files['SHA256SUMS'])
         packages = sorted(name for name in files if name.endswith('.apk'))
         needs_autorate = arch == 'x86_64' and revision >= 5
-        if len(packages) != 2 + int(needs_autorate) or sum(
+        router_usteer = arch == 'x86_64' and revision >= 8
+        if router_usteer and sum(name.startswith('usteer-') for name in packages) != 1:
+            raise ValueError('Missing router usteer')
+        if len(packages) != 2 + int(needs_autorate) + int(router_usteer) or sum(
                 name.startswith('cake-autorate-') for name in packages) != int(needs_autorate):
             raise ValueError('Incomplete architecture release')
         target.mkdir(parents=True)

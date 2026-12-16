@@ -8,14 +8,14 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=odhcpd
-PKG_RELEASE:=3
+PKG_RELEASE:=1
 
-# Exact stable tree plus the archived production DNSSL backport in patches/.
+# Upstream tree plus the rebased DNSSL backport in patches/.
 # Preload the verified archive into SDK dl/ or custom-distfiles/; no remote fallback.
-PKG_VERSION:=2026.06.29~5d7be43f
+PKG_VERSION:=2026.12.16~2ff11d6b
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=file://$(TOPDIR)/custom-distfiles
-PKG_HASH:=0f86bd88681dfeeb0c19b2944df400c298f5ec0917a00805f346770af0f2788e
+PKG_HASH:=63f94488effa11054f86b3253a96e9e1aa0e664f0b345a4c9c02fc3ea921ccb0
 
 PKG_MAINTAINER:=Álvaro Fernández Rojas <noltari@gmail.com>
 PKG_LICENSE:=GPL-2.0

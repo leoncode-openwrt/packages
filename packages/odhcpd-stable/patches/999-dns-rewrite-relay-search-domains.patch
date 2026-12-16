@@ -1,5 +1,5 @@
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 06b9af4..bc7514e 100644
+index 6df2e1a..1cf07ed 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -8,6 +8,7 @@ add_executable(${PROJECT_NAME})
@@ -7,10 +7,10 @@ index 06b9af4..bc7514e 100644
  	src/odhcpd.c
  	src/config.c
 +	src/dns_rewrite.c
+ 	src/db.c
  	src/dhcpv6.c
  	src/dhcpv6-ia.c
- 	src/dhcpv6-pxe.c
-@@ -17,6 +18,23 @@ target_sources(${PROJECT_NAME} PRIVATE
+@@ -19,6 +20,23 @@ target_sources(${PROJECT_NAME} PRIVATE
  	src/router.c
  )
  
@@ -34,24 +34,53 @@ index 06b9af4..bc7514e 100644
  
  # Compiler Options
  set_target_properties(${PROJECT_NAME} PROPERTIES C_STANDARD 11)
+diff --git a/LEONCODE.md b/LEONCODE.md
+new file mode 100644
+index 0000000..51f5bf4
+--- /dev/null
++++ b/LEONCODE.md
+@@ -0,0 +1,13 @@
++# LeonCode odhcpd maintenance
++
++`main` follows OpenWrt master and retains search-domain rewriting for relayed
++Router Advertisements and DHCPv6 replies with its regression tests.
++The previous stable backport on 5d7be43f remains available at e5c8983.
++
++Original copyrights and authorship are preserved. The original patch was
++maintained in the JxnLexn OpenWrt project; the source history and package
++provenance record that origin. New releases are coordinated by
++[LeonCode packages](https://github.com/leoncode-openwrt/packages).
++
++Only `odhcpd-ipv6only` for the router is selected for the initial package matrix.
++No service restarts or network configuration changes are performed by CI.
 diff --git a/README.md b/README.md
-index 7226e52..46fe8f2 100644
+index 7fbe454..b355805 100644
 --- a/README.md
 +++ b/README.md
-@@ -94,7 +94,7 @@ and may also receive information from ubus
+@@ -1,4 +1,8 @@
+-# odhcpd - Embedded DHCP/DHCPv6/RA Server & Relay
++# LeonCode odhcpd — Embedded DHCP/DHCPv6/RA Server & Relay
++
++This maintenance branch contains the DNS search-domain relay backport.
++See [LEONCODE.md](LEONCODE.md) for provenance and
++[packages](https://github.com/leoncode-openwrt/packages) for automated builds.
+ 
+ ## Abstract
+ 
+@@ -93,7 +97,7 @@ and may also receive information from ubus
  | dns			|list	|`<local address>`| DNS servers to announce, accepts IPv4 and IPv6 |
  | dnr			|list	|disabled| Encrypted DNS servers to announce, `<priority> <domain name> [<comma separated IP addresses> <SvcParams (key=value)>...]` |
  | dns_service		|bool	| 1	| Announce the address of interface as DNS service if the list of dns is empty |
 -| domain		|list	|`<local search domain>`| Search domains to announce |
-+| domain		|list	|`<local search domain>`| Search domains to announce. On RA and DHCPv6 relay interfaces, a non-empty local list replaces all upstream DNSSL / DHCPv6 Domain Search options; if upstream omits the option, the local list is added. An empty list keeps upstream options unchanged. |
++| domain		|list	|`<local search domain>`| Search domains to announce. On RA and DHCPv6 relay interfaces a non-empty local list replaces or adds DNSSL and Domain Search options. An empty list keeps upstream options unchanged. |
  | leasetime		|string	| 12h	| DHCPv4 address leasetime |
- | start			|integer| 100	| DHCPv4 pool start |
- | limit			|integer| 150	| DHCPv4 pool size |
+ | start			|integer| auto	| First pool address, as an offset from the network address. Default: 100 (less on /25 to /28) |
+ | limit			|integer| auto	| Number of addresses in the pool, cut off at the end of the subnet. Default: 150 (less on /25 to /28 if `start` isn't set) |
 diff --git a/src/config.c b/src/config.c
-index 5ff9295..dffed10 100644
+index bd622f0..94d0d7f 100644
 --- a/src/config.c
 +++ b/src/config.c
-@@ -18,6 +18,7 @@
+@@ -16,6 +16,7 @@
  #include <libubox/vlist.h>
  
  #include "odhcpd.h"
@@ -59,7 +88,7 @@ index 5ff9295..dffed10 100644
  #include "router.h"
  #include "dhcpv6-pxe.h"
  #include "dhcpv4.h"
-@@ -1432,6 +1433,14 @@ int config_parse_interface(void *data, size_t len, const char *name, bool overwr
+@@ -1475,6 +1476,14 @@ int config_parse_interface(void *data, size_t len, const char *name, bool overwr
  				continue;
  			}
  
@@ -75,7 +104,7 @@ index 5ff9295..dffed10 100644
  			if (!tmp)
  				goto err;
 diff --git a/src/dhcpv6.c b/src/dhcpv6.c
-index 082e9d3..0359efd 100644
+index d2b9a3b..2fc02cf 100644
 --- a/src/dhcpv6.c
 +++ b/src/dhcpv6.c
 @@ -21,6 +21,7 @@
@@ -86,7 +115,7 @@ index 082e9d3..0359efd 100644
  #include "dhcpv6.h"
  #include "dhcpv6-pxe.h"
  #ifdef DHCPV4_SUPPORT
-@@ -904,6 +905,7 @@ static void relay_server_response(uint8_t *data, size_t len)
+@@ -947,6 +948,7 @@ static void relay_server_response(uint8_t *data, size_t len)
  	bool is_authenticated = false;
  	struct in6_addr *dns_addrs6 = NULL;
  	size_t dns_addrs6_cnt = 0;
@@ -94,7 +123,7 @@ index 082e9d3..0359efd 100644
  
  	/* If the payload is relay-reply we have to send to the server port */
  	if (payload_data[0] == DHCPV6_MSG_RELAY_REPL) {
-@@ -922,10 +924,18 @@ static void relay_server_response(uint8_t *data, size_t len)
+@@ -965,10 +967,18 @@ static void relay_server_response(uint8_t *data, size_t len)
  		}
  	}
  
@@ -116,7 +145,7 @@ index 082e9d3..0359efd 100644
  
  		const struct in6_addr *rewrite = iface->dns_addrs6;
  		struct in6_addr addr;
-@@ -946,11 +956,26 @@ static void relay_server_response(uint8_t *data, size_t len)
+@@ -989,11 +999,26 @@ static void relay_server_response(uint8_t *data, size_t len)
  		}
  	}
  
@@ -410,7 +439,7 @@ index 0000000..156488e
 +
 +#endif
 diff --git a/src/router.c b/src/router.c
-index 033e79d..9ccd3e8 100644
+index 8af2cd3..321774a 100644
 --- a/src/router.c
 +++ b/src/router.c
 @@ -26,6 +26,7 @@
@@ -421,7 +450,7 @@ index 033e79d..9ccd3e8 100644
  #include "odhcpd.h"
  #include "statefiles.h"
  
-@@ -1266,6 +1267,9 @@ static void forward_router_advertisement(const struct interface *iface, uint8_t
+@@ -1310,6 +1311,9 @@ static void forward_router_advertisement(const struct interface *iface, uint8_t
  	}
  
  	avl_for_each_element(&interfaces, c, avl) {
@@ -431,7 +460,7 @@ index 033e79d..9ccd3e8 100644
  		if (c->ra != MODE_RELAY || c->master)
  			continue;
  
-@@ -1345,6 +1349,25 @@ static void forward_router_advertisement(const struct interface *iface, uint8_t
+@@ -1389,6 +1393,25 @@ static void forward_router_advertisement(const struct interface *iface, uint8_t
  		}
  
  		info("Forward a RA on %s", c->name);

@@ -6,7 +6,7 @@ This is an independent packaging repository. Sources remain reviewable upstream 
 | Source | Branch | Packages and architectures |
 | --- | --- | --- |
 | [ustp](https://github.com/leoncode-openwrt/ustp) | `main` | ustp / x86_64, aarch64_cortex-a53, mipsel_24kc |
-| [usteer](https://github.com/leoncode-openwrt/usteer) | `main` | usteer / aarch64_cortex-a53, mipsel_24kc |
+| [usteer](https://github.com/leoncode-openwrt/usteer) | `main` | usteer / x86_64, aarch64_cortex-a53, mipsel_24kc |
 | [odhcpd](https://github.com/leoncode-openwrt/odhcpd) | `main` | odhcpd-ipv6only / x86_64 |
 | [cake-autorate](https://github.com/leoncode-openwrt/cake-autorate) | `master` | cake-autorate / x86_64 |
 
@@ -135,8 +135,9 @@ in the LeonCode forks. Original authorship and licenses are preserved. The initi
 inputs originate from the earlier JxnLexn work; publication branding is LeonCode.
 
 All USTP builds use one recipe and the same source commit, including DSA reception
-and shutdown fixes, regardless of device role. odhcpd retains the deployed stable
-DNS relay backport rather than a newer unrelated fork tip. Build pins must be reachable from the branches in the table above.
+and shutdown fixes, regardless of device role. odhcpd retains the DNS relay patch on the updated upstream base.
+Revision 8 adds x86_64 Usteer without WLAN dependencies. Leave the optional
+WLAN filter disabled on wired routers. Build pins must be reachable from the branches in the table above.
 The older role-specific USTP builds remain in release `openwrt-25.12.6-r1`.
 
 Source updates require a reviewed commit/patch pin and tests. Changed package

@@ -1,22 +1,22 @@
 {
   "odhcpd-stable": {
     "repository": "leoncode-openwrt/odhcpd",
-    "commit": "e10210918f10f914c67b78e6d35b8cf4ca58cbfb",
-    "tree": "ccf116a7e67c9ecf582ef905469c870b3e274a3e"
+    "commit": "287d92ce554b22a1330111009d70daf3e4faff38",
+    "tree": "63f659f4efe9345a714f8105edaf756bd1d0fa75"
   },
   "usteer": {
     "repository": "leoncode-openwrt/usteer",
-    "commit": "80b47059c6c860672f48dfa0c3fc3d1f8963d10e",
-    "tree": "ee570728436291c980ca64148b81800344096425"
+    "commit": "dee346ea05f244521849589cdfba1dde91580c0d",
+    "tree": "735676b9e5e525594cd6a5b258a5f1870e0a2be1"
   },
   "ustp": {
     "repository": "leoncode-openwrt/ustp",
-    "commit": "8d50cbac0c54f936dbcc47985957827d6e03a6de",
-    "tree": "35a42e234cac7d2e3bbd9e4291c3ad4c506be419"
+    "commit": "15208e0f8340568f424b31250c133b6645c5849c",
+    "tree": "e59e083fdbe02d7ca4e5060e7f2ef1a8b2262741"
   },
   "cake-autorate": {
     "repository": "leoncode-openwrt/cake-autorate",
-    "commit": "5da5f328d10966d010b7b8493eca9718a826004c",
-    "tree": "5ed65e96991d395c26d67f398916de49557ca424"
+    "commit": "2dfa4c8287770d77ae2aa2b6ffb879d0f0f60a25",
+    "tree": "b0015c7b0cdf1aa213ffbe45573ef51983f09e3e"
   }
 }

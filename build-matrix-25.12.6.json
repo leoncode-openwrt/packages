@@ -10,28 +10,35 @@
       "recipes": {
         "odhcpd": "odhcpd-stable",
         "ustp": "ustp",
-        "cake-autorate": "cake-autorate"
+        "cake-autorate": "cake-autorate",
+        "usteer": "usteer"
       },
       "packages": [
         "odhcpd-ipv6only",
         "ustp",
-        "cake-autorate"
+        "cake-autorate",
+        "usteer"
       ],
       "artifacts": [
         {
           "name": "odhcpd-ipv6only",
-          "version": "2026.06.29~5d7be43f-r3",
+          "version": "2026.12.16~2ff11d6b-r1",
           "binary": "usr/sbin/odhcpd"
         },
         {
           "name": "ustp",
-          "version": "2026.09.07~8d50cbac-r3",
+          "version": "2026.12.16~15208e0f-r1",
           "binary": "sbin/ustpd"
         },
         {
           "name": "cake-autorate",
-          "version": "2026.12.12.1~5da5f328-r1",
+          "version": "2026.12.16~2dfa4c82-r1",
           "binary": "usr/lib/cake-autorate/cake-autorate.sh"
+        },
+        {
+          "name": "usteer",
+          "version": "2026.12.16-r1",
+          "binary": "sbin/usteerd"
         }
       ]
     },
@@ -52,12 +59,12 @@
       "artifacts": [
         {
           "name": "ustp",
-          "version": "2026.09.07~8d50cbac-r3",
+          "version": "2026.12.16~15208e0f-r1",
           "binary": "sbin/ustpd"
         },
         {
           "name": "usteer",
-          "version": "2026.09.07-r5",
+          "version": "2026.12.16-r1",
           "binary": "sbin/usteerd"
         }
       ]
@@ -79,12 +86,12 @@
       "artifacts": [
         {
           "name": "ustp",
-          "version": "2026.09.07~8d50cbac-r3",
+          "version": "2026.12.16~15208e0f-r1",
           "binary": "sbin/ustpd"
         },
         {
           "name": "usteer",
-          "version": "2026.09.07-r5",
+          "version": "2026.12.16-r1",
           "binary": "sbin/usteerd"
         }
       ]

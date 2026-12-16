@@ -1,15 +1,15 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=usteer
-PKG_VERSION:=2026.09.07
-PKG_RELEASE:=5
+PKG_VERSION:=2026.12.16
+PKG_RELEASE:=1
 
 # Source pinned to the hybrid IPv4 peer transport implementation.
-USTEER_SOURCE_COMMIT:=80b47059c6c860672f48dfa0c3fc3d1f8963d10e
+USTEER_SOURCE_COMMIT:=dee346ea05f244521849589cdfba1dde91580c0d
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-$(USTEER_SOURCE_COMMIT).tar.xz
 # stage-sdk.sh places the verified, unpublished source archive here.
 PKG_SOURCE_URL:=file://$(TOPDIR)/custom-distfiles
-PKG_HASH:=47dfcbc9ac278b6185ebf160ad28bf2faee20a7769f7d07c665053c062c3d4db
+PKG_HASH:=e9b48c6ff0540a04b38eb0b08f60dc26b6e624770b6be369210b8d9cc55801cc
 
 PKG_LICENSE:=GPL-2.0-only
 PKG_BUILD_DEPENDS:=libpcap
@@ -20,11 +20,15 @@ include $(INCLUDE_DIR)/cmake.mk
 
 CMAKE_OPTIONS += -DBUILD_TESTING=ON
 
+ifndef CONFIG_TARGET_x86_64
+USTEER_WLAN_DEPS:=nftables (>=1.0.7), kmod-nft-bridge (>=5.15), iw (>=5.0)
+endif
+
 define Package/usteer
   SECTION:=net
   CATEGORY:=Network
   TITLE:=Usteer with optional IPv4 unicast and WLAN broadcast suppression
-  EXTRA_DEPENDS:=nftables (>=1.0.7), kmod-nft-bridge (>=5.15), iw (>=5.0)
+  EXTRA_DEPENDS:=$(USTEER_WLAN_DEPS)
   DEPENDS:=+libubox +libubus +libblobmsg-json +libnl-tiny
 endef
 

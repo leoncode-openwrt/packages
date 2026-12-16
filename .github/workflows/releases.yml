@@ -91,7 +91,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential clang curl flex bison g++ gawk \
-            fakeroot gcc-multilib gettext git libncurses-dev libssl-dev python3-setuptools \
+            gcc-multilib gettext git libncurses-dev libssl-dev python3-setuptools \
             jq rsync swig unzip zlib1g-dev file wget zstd cmake ninja-build pkg-config
       - name: Materialize and verify release inputs
         run: python3 scripts/releases.py materialize

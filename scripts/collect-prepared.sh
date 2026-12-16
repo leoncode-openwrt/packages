@@ -55,6 +55,9 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
     jq -e --arg name "$task_name" --arg version "$task_version" --arg arch "$task_apk_arch" \
         '.info.name == $name and .info.version == $version and .info.arch == $arch' \
         "$task_metadata" >/dev/null
+    if [[ $task_name == luci-* ]]; then
+        jq -e 'all(.paths[] | (.acl, .files[]?.acl); .user=="root" and .group=="root")' "$task_metadata" >/dev/null
+    fi
     mkdir "$task_temp/extract-$task_name"
     "$task_apk" extract --keys-dir "$task_temp/keys" --no-chown \
         --destination "$task_temp/extract-$task_name" "$task_package"

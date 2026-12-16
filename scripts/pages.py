@@ -61,8 +61,11 @@ def unpack(archive, arch, target, revision=4):
         sums = checksums(files['SHA256SUMS'])
         packages = sorted(name for name in files if name.endswith('.apk'))
         needs_autorate = arch == 'x86_64' and revision >= 5
-        if len(packages) != 2 + int(needs_autorate) or sum(
-                name.startswith('cake-autorate-') for name in packages) != int(needs_autorate):
+        needs_luci = arch == 'x86_64' and revision >= 8
+        if (len(packages) != 2 + int(needs_autorate) + int(needs_luci)
+                or sum(name.startswith('cake-autorate-') for name in packages) != int(needs_autorate)
+                or sum(bool(re.fullmatch(r'luci-app-crowdsec-[0-9][^/]*\.apk', name))
+                       for name in packages) != int(needs_luci)):
             raise ValueError('Incomplete architecture release')
         target.mkdir(parents=True)
         for name in packages + ['packages.adb', 'leoncode-packages.pem']:

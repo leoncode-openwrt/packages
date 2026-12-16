@@ -32,6 +32,11 @@
           "name": "cake-autorate",
           "version": "2026.12.12.1~5da5f328-r1",
           "binary": "usr/lib/cake-autorate/cake-autorate.sh"
+        },
+        {
+          "name": "luci-app-crowdsec",
+          "version": "1.0.0-r2",
+          "binary": "usr/libexec/rpcd/luci.crowdsec"
         }
       ]
     },

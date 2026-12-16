@@ -98,7 +98,18 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
                          grep -q 'Data:.*little endian' "$task_elf" ;;
             *) exit 2 ;;
         esac
-        grep -q '/lib/ld-musl-' "$task_elf"
+        if [[ $task_name == luci-app-crowdsec ]]; then
+            if grep -Eq 'INTERP|NEEDED' "$task_elf"; then exit 1; fi
+            tree="$task_temp/extract-$task_name"
+            test "$(find "$tree" -type f | wc -l)" -eq 4
+            for file in usr/share/luci/menu.d/luci-app-crowdsec.json usr/share/rpcd/acl.d/luci-app-crowdsec.json www/luci-static/resources/view/crowdsec.js; do
+                cmp "$tree/$file" "$task_repo/packages/$task_name/files/$file"
+            done
+            jq -e '(.info.depends | sort) == ["crowdsec","crowdsec-firewall-bouncer","luci-base"]' "$task_metadata" >/dev/null
+            "$tree/$task_binary" list | jq -e 'has("blocks") and has("alerts")' >/dev/null
+        else
+            grep -q '/lib/ld-musl-' "$task_elf"
+        fi
     fi
     (cd "$task_temp/extract-$task_name" && find . -type f -exec sha256sum '{}' + | sort) \
         > "$task_temp/candidate/evidence/$task_name.payload-sha256.txt"
@@ -113,7 +124,7 @@ cp "$task_sdk/public-key.pem" "$task_temp/solver-keys/sdk.pem"
 cp "$task_sdk"/usteer-indexes/openwrt-*.pem "$task_temp/solver-keys/"
 indexes=(base target kmods)
 if [[ $task_arch == x86_64 ]]; then
-    indexes+=(packages)
+    indexes+=(packages luci)
 fi
 for index in "${indexes[@]}"; do
     runtime_repos+=(--repository "$task_sdk/usteer-indexes/$index.adb")

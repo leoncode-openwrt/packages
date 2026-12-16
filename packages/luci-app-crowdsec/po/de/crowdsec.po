@@ -1,0 +1,193 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "1 hour"
+msgstr "1 Stunde"
+
+msgid "15 minutes"
+msgstr "15 Minuten"
+
+msgid "24 hours"
+msgstr "24 Stunden"
+
+msgid "4 hours"
+msgstr "4 Stunden"
+
+msgid "Action"
+msgstr "Aktion"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Active bans"
+msgstr "Aktive Sperren"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "All sources"
+msgstr "Alle Quellen"
+
+msgid "Ban"
+msgstr "Sperren"
+
+msgid "Ban IP address"
+msgstr "IP-Adresse sperren"
+
+msgid "Ban list"
+msgstr "Sperrliste"
+
+msgid "Ban list unavailable."
+msgstr "Sperrliste nicht verfügbar."
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Check failed"
+msgstr "Prüfung fehlgeschlagen"
+
+msgid "Checking…"
+msgstr "Wird geprüft …"
+
+msgid "Community API"
+msgstr "Community-API"
+
+msgid "Community bans"
+msgstr "Community-Sperren"
+
+msgid "Component"
+msgstr "Komponente"
+
+msgid "Country"
+msgstr "Land"
+
+msgid "CrowdSec request failed. Check the service and logs."
+msgstr "CrowdSec-Anfrage fehlgeschlagen. Dienst und Protokoll prüfen."
+
+msgid "Decision saved. The firewall will apply it on the next pull."
+msgstr "Entscheidung gespeichert. Die Firewall übernimmt sie beim nächsten Abruf."
+
+msgid "Decisions"
+msgstr "Entscheidungen"
+
+msgid "Duration"
+msgstr "Dauer"
+
+msgid "Enter a public IP address and a valid duration."
+msgstr "Bitte eine öffentliche IP-Adresse und eine gültige Dauer wählen."
+
+msgid "Firewall bouncer · last pull"
+msgstr "Firewall-Bouncer · letzter Abruf"
+
+msgid "IP address"
+msgstr "IP-Adresse"
+
+msgid "IP, reason or country code"
+msgstr "IP, Grund oder Ländercode"
+
+msgid "IPv4 or IPv6"
+msgstr "IPv4 oder IPv6"
+
+msgid "Last 50 alerts"
+msgstr "Letzte 50 Vorfälle"
+
+msgid "Local API"
+msgstr "Lokale API"
+
+msgid "Local detection"
+msgstr "Lokale Erkennung"
+
+msgid "Manual"
+msgstr "Manuell"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "No alerts recorded."
+msgstr "Keine Vorfälle erfasst."
+
+msgid "No confirmation received."
+msgstr "Keine Bestätigung erhalten."
+
+msgid "No matching bans."
+msgstr "Keine passenden Sperren."
+
+msgid "No pull recorded"
+msgstr "Kein Abruf bekannt"
+
+msgid "No response from CrowdSec."
+msgstr "Keine Antwort von CrowdSec."
+
+msgid "Other bans on this address will remain active."
+msgstr "Weitere Sperren derselben Adresse bleiben bestehen."
+
+msgid "Overview"
+msgstr "Übersicht"
+
+msgid "Packet counters since the bouncer last started. A listed address may never have tried to connect."
+msgstr "Paketzähler seit dem letzten Start des Bouncers. Eine gelistete Adresse hat nicht unbedingt eine Verbindung versucht."
+
+msgid "Packets checked"
+msgstr "Geprüfte Pakete"
+
+msgid "Packets dropped"
+msgstr "Verworfene Pakete"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Protocol"
+msgstr "Protokoll"
+
+msgid "Pull overdue"
+msgstr "Abruf überfällig"
+
+msgid "Reachable"
+msgstr "Erreichbar"
+
+msgid "Reason"
+msgstr "Grund"
+
+msgid "Refresh"
+msgstr "Aktualisieren"
+
+msgid "Remove ban"
+msgstr "Sperre aufheben"
+
+msgid "Remove the ban on %s from %s?"
+msgstr "Sperre für %s aus %s aufheben?"
+
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+msgid "Results"
+msgstr "Ergebnisse"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search bans"
+msgstr "Sperren durchsuchen"
+
+msgid "Single public IP addresses only. The bouncer configuration determines which connections are affected."
+msgstr "Nur öffentliche Einzeladressen. Für welche Verbindungen die Sperre gilt, hängt vom Bouncer ab."
+
+msgid "Source"
+msgstr "Quelle"
+
+msgid "Status unavailable."
+msgstr "Status nicht verfügbar."
+
+msgid "Time (UTC)"
+msgstr "Zeit (UTC)"
+
+msgid "Time remaining"
+msgstr "Restdauer"
+
+msgid "Unban"
+msgstr "Aufheben"
+
+msgid "Unreachable"
+msgstr "Nicht erreichbar"

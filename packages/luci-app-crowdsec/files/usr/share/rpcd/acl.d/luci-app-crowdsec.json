@@ -1,6 +1,6 @@
 {
  "luci-app-crowdsec": {
-  "description": "CrowdSec-Status und Sperren",
+  "description": "CrowdSec status and bans",
   "read":{"ubus":{"luci.crowdsec":["status","capi","blocks","alerts"]}},
   "write":{"ubus":{"luci.crowdsec":["ban","unban"]}}
  }

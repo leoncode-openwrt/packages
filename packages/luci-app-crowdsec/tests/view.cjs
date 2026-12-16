@@ -11,7 +11,7 @@ await p.addScriptTag({content:fs.readFileSync(__dirname+'/luci.js','utf8').repla
 const js=fs.readFileSync('files/www/luci-static/resources/view/crowdsec.js','utf8');
 for(const writable of [true,false]){
 await p.evaluate(({js,writable})=>{
- window.actions=[];
+ window.actions=[]; window._=s=>s; String.prototype.format=function(...a){return this.replace(/%s/g,()=>a.shift())};
  const rpc={declare:({method})=>async(...args)=>{
  if(method==='status')return {engine:true,pull:new Date().toISOString(),crowdsecSeen:50,crowdsecDrop:0};
  if(method==='alerts')return {rows:[]};if(method==='capi')return {connected:true};
@@ -22,14 +22,14 @@ await p.evaluate(({js,writable})=>{
  const mod=new Function('view','rpc','ui','poll','L',js)({extend:x=>x},rpc,ui,{add(){}},{hasViewPermission:()=>writable});
  document.querySelector('#maincontent').replaceChildren(mod.render());
 },{js,writable});
-await p.getByText('Erreichbar').first().waitFor();
+await p.getByText('Reachable').first().waitFor();
 assert.equal(await p.locator('img').count(),0);
-assert.equal(await p.getByText('Aufheben',{exact:true}).count(),Number(writable));
+assert.equal(await p.getByText('Unban',{exact:true}).count(),Number(writable));
 if(!writable)continue;
-await p.getByText('Weiter',{exact:true}).click();
+await p.getByText('Next',{exact:true}).click();
 await p.locator('input[type=search]').fill('DE');await p.locator('input[type=search]').press('Enter');
-await p.getByText('Aufheben',{exact:true}).click();await p.locator('#modal button').last().click();
-await p.getByText('IP-Adresse sperren',{exact:true}).click();await p.locator('#modal input').fill('192.0.2.1');await p.locator('#modal button').last().click();
+await p.getByText('Unban',{exact:true}).click();await p.locator('#modal button').last().click();
+await p.getByText('Ban IP address',{exact:true}).click();await p.locator('#modal input').fill('192.0.2.1');await p.locator('#modal button').last().click();
 assert.deepEqual(await p.evaluate(()=>actions),[['unban',12],['ban','192.0.2.1','15m']]);
 for(const width of [1250,390]){await p.setViewportSize({width,height:800});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);}
 }

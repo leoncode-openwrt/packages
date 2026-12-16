@@ -1,5 +1,5 @@
 {
-  "repository": "leoncode-openwrt/packages",
-  "commit": "022348b6f2fa30ebf22536873448af93efe5bd92",
-  "tree": "87448da14d6654709aa950872e66cc8119472d08"
+  "repository": "leoncode-openwrt/luci-app-crowdsec",
+  "commit": "e988b3ba3ccda769448e239b980a7cff313c737b",
+  "tree": "26fbf1978e1c73f9aa3e65f9935dcaae9904e668"
 }

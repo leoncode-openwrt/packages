@@ -1,32 +1,45 @@
-# LuCI-App CrowdSec
+# CrowdSec for LuCI
 
-Unter Status → CrowdSec. Eigenständiges lokales APK für OpenWrt 25.12.5 und 25.12.6
-x86_64 mit CrowdSec 1.6.2 und Firewall-Bouncer 0.0.34. Signierter
-Feed-Build. Die Konfiguration bleibt in der vorhandenen Bouncer-App.
+View CrowdSec decisions, recent alerts and firewall counters in **Status → CrowdSec**.
+Search by IP address, reason or country code. Administrators can ban individual
+public addresses and remove decisions by ID. The bouncer controls enforcement.
 
-## Bauen
+## Installation
 
-Go ab 1.22 und Docker. In einem sauberen Checkout `./build.sh` ausführen.
-Die Datei in dist ist ein unsigniertes lokales APK. Im Release-Build verwendet
-das Skript das geprüfte SDK-Werkzeug über SDK_APK und fakeroot.
+Use the [signed LeonCode feed](https://github.com/leoncode-openwrt/packages)
+for your exact OpenWrt release and architecture. The initial targets are
+OpenWrt 25.12.5 and 25.12.6 on x86_64.
 
-## Daten und Rechte
+```sh
+apk add luci-app-crowdsec
+# Optional German translations
+apk add luci-i18n-crowdsec-de
+```
 
-rpcd führt cscli und nft mit festen Argumentlisten aus. Die Lese-ACL erlaubt
-status, capi, blocks und alerts. ban und unban brauchen die Schreib-ACL.
-Keine externen GeoIP-Anfragen. Fehlende Ländercodes werden für die
-Sperrliste aus der lokalen GeoLite2-City.mmdb ergänzt, soweit vorhanden.
-Zweistellige Suchbegriffe durchsuchen auch die Ländercodes. Je Seite 50
-Sperren, pro Anfrage einmal die vollständige CSV-Ausgabe. Format und
-Zählernamen sind versionsabhängig. Paketverluste außerhalb der
-CrowdSec-Regeln werden nicht gezählt. Keine Historie einzelner Paketquellen.
-Die Übersicht fragt Status und Zähler alle 15 Sekunden ab. Aktualisieren
-lädt zusätzlich Sperrliste, Vorfälle und Community-API-Status neu.
+English is the default. Select German in LuCI to use the German catalog.
+Installing or upgrading the app reloads rpcd. Sign in again if required.
 
-## Tests
+Configure CrowdSec and its firewall bouncer separately. Some OpenWrt builds
+ship both with conflicting ownership of /etc/config/crowdsec. The app
+never installs those services or changes their configuration automatically.
+It expects cscli 1.6.2 CSV fields and the nftables counters used by
+crowdsec-firewall-bouncer 0.0.34. A missing counter appears as a dash.
 
-`go test ./...` prüft Adressfilter, CSV, Seitengrenze und Filter.
-Für den optionalen Oberflächentest Playwright Core und Chrome bereitstellen.
-luci.js sowie bootstrap/cascade.css und bootstrap/mobile.css des Zielsystems
-neben die Testdatei kopieren und aus dem Paketverzeichnis
-`node tests/view.cjs` starten. RPC und Dialoge werden simuliert.
+## Data and access
+
+The rpcd read ACL exposes status, capi, blocks and alerts. The write ACL
+controls ban and unban. The app consults the local GeoLite2 City database
+for missing country codes. Each request filters the full decision list
+and returns up to 50 rows. Counters refresh every 15 seconds. Refresh
+also updates decisions, alerts and Central API connectivity.
+
+## Development
+
+Run `go test ./...` and `./build.sh` with Go, a C compiler, curl, Docker
+and a SHA-256 utility. Local APKs under dist are unsigned. The feed
+uses its verified SDK APK tool with fakeroot and signs in a separate job.
+The build verifies the pinned upstream LuCI translation compiler sources.
+
+For the optional browser test, install playwright-core and Chrome, copy
+the target's luci.js, bootstrap/cascade.css and bootstrap/mobile.css next
+to tests/view.cjs and run `node tests/view.cjs`. RPC calls are simulated.

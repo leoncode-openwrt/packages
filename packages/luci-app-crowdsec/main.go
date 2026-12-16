@@ -30,11 +30,11 @@ func run(name string, args ...string) (string, bool) {
 	return string(b), err == nil
 }
 func cli(args ...string) (string, bool) { return run("/usr/bin/cscli", args...) }
-func fail() M                           { return M{"error": "CrowdSec-Anfrage fehlgeschlagen. Dienst und Protokoll prüfen."} }
+func fail() M                           { return M{"error": "request"} }
 func status() M {
 	m := M{}
 	b, ok := cli("bouncers", "list", "-o", "raw")
-	m["engine"] = ok
+	_, m["engine"] = cli("lapi", "status")
 	if ok {
 		r := csv.NewReader(strings.NewReader(b))
 		r.Read()
@@ -188,7 +188,7 @@ func call(method string, q Request) M {
 		return alerts()
 	case "ban":
 		if !allowed(q.IP) || !(q.Duration == "15m" || q.Duration == "1h" || q.Duration == "4h" || q.Duration == "24h") {
-			return M{"error": "Bitte eine öffentliche IP-Adresse und eine gültige Dauer wählen."}
+			return M{"error": "invalid"}
 		}
 		if _, ok := cli("decisions", "add", "-i", q.IP, "-d", q.Duration, "-R", "LuCI"); ok {
 			return M{"ok": true}

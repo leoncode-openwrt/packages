@@ -2,14 +2,14 @@ include $(TOPDIR)/rules.mk
 
 PKG_NAME:=usteer
 PKG_VERSION:=2026.12.25
-PKG_RELEASE:=1
+PKG_RELEASE:=2
 
 # Source pinned to the hybrid IPv4 transport with optional zstd level 1.
-USTEER_SOURCE_COMMIT:=a1ba0e27fabcffbeba7951390aa288f211ac51d4
+USTEER_SOURCE_COMMIT:=dc8ed1ae5d0ac3067a7449779d53c3f87564377b
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-$(USTEER_SOURCE_COMMIT).tar.xz
 # build-prepared.sh copies the pinned source archive here.
 PKG_SOURCE_URL:=file://$(TOPDIR)/custom-distfiles
-PKG_HASH:=920a22389c1f5754a37f29e1c3622af843d7306c8aa6fce6f2460b7a7de72bfc
+PKG_HASH:=92215228dd704061f96149fe708e2f04435859585ba11c517f849455d84933ac
 
 PKG_LICENSE:=GPL-2.0-only
 PKG_BUILD_DEPENDS:=libpcap

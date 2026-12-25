@@ -19,7 +19,7 @@ EXPECTED_PINS = {
     "cake-autorate": ("leoncode-openwrt/cake-autorate", "2dfa4c8287770d77ae2aa2b6ffb879d0f0f60a25"),
     "odhcpd-stable": ("openwrt/odhcpd", "2ff11d6b41d2bd53e6d5a2336694438e9b0e33a0"),
     "ustp": ("leoncode-openwrt/ustp", "15208e0f8340568f424b31250c133b6645c5849c"),
-    "usteer": ("leoncode-openwrt/usteer", "a1ba0e27fabcffbeba7951390aa288f211ac51d4"),
+    "usteer": ("leoncode-openwrt/usteer", "dc8ed1ae5d0ac3067a7449779d53c3f87564377b"),
 }
 EXPECTED_PATCHES = {
     "cake-autorate": {},

@@ -34,11 +34,11 @@
     },
     "ustp": {
       "repository": "leoncode-openwrt/ustp",
-      "commit": "15208e0f8340568f424b31250c133b6645c5849c",
-      "git_tree": "e59e083fdbe02d7ca4e5060e7f2ef1a8b2262741",
-      "archive": "ustp-2026.12.16~15208e0f.tar.xz",
-      "sha256": "87f4db97db66c933843d65659b39c97125b93b488893db599fb93bf4d754987b",
-      "source_root": "ustp-2026.12.16~15208e0f",
+      "commit": "7f78defb101f4692baef020e020f594eea522d95",
+      "git_tree": "8be50cfd22e845d3e5c0551ba54cf311e0196554",
+      "archive": "ustp-2026.12.25~7f78defb.tar.xz",
+      "sha256": "993af001b43e587228cfbfb3bb0150d20de236a6864e321f7b466201ff9eba41",
+      "source_root": "ustp-2026.12.25~7f78defb",
       "patches": [],
       "provenance": {
         "type": "public_commit"

@@ -27,7 +27,7 @@
         },
         {
           "name": "ustp",
-          "version": "2026.12.16~15208e0f-r1",
+          "version": "2026.12.25~7f78defb-r1",
           "binary": "sbin/ustpd"
         },
         {
@@ -69,7 +69,7 @@
       "artifacts": [
         {
           "name": "ustp",
-          "version": "2026.12.16~15208e0f-r1",
+          "version": "2026.12.25~7f78defb-r1",
           "binary": "sbin/ustpd"
         },
         {
@@ -96,7 +96,7 @@
       "artifacts": [
         {
           "name": "ustp",
-          "version": "2026.12.16~15208e0f-r1",
+          "version": "2026.12.25~7f78defb-r1",
           "binary": "sbin/ustpd"
         },
         {

@@ -76,6 +76,14 @@ shapers, system logs and throughput under load. To revert, stop and disable
 the managed service before restoring the original controller. Never run two
 controllers on the same queues.
 
+## USTP
+
+Feed revision 13 packages USTP 2026.12.25~7f78defb-r1 from LeonCode
+commit 7f78defb. The worker reserves queue space for packet, link and
+timer events. Bridge discovery skips ports that disappear during a scan.
+When netifd omits the bridge priority, USTP tracks delayed kernel updates.
+An explicit ubus priority takes precedence, including zero.
+
 ## Usteer transport
 
 Feed revision 12 packages Usteer 2026.12.25-r2 from LeonCode commit

@@ -30,9 +30,9 @@ def stage(arch, sdk):
     if not key.is_file():
         raise ValueError('Review the OpenWrt release APK key before building')
     (dest / key.name).write_bytes(key.read_bytes())
-    indexes = [('base', None), ('target', 'packages/packages.adb'), ('kmods', kmods)]
+    indexes = [('base', None), ('target', 'packages/packages.adb'), ('kmods', kmods), ('packages', None)]
     if arch == 'x86_64':
-        indexes.extend([('packages', None), ('luci', None)])
+        indexes.append(('luci', None))
     for name, path in indexes:
         url = f'{base}/targets/{target}/{path}' if path else f'{base}/packages/{arch}/{name}/packages.adb'
         data = releases.fetch(url)

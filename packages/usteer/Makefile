@@ -1,15 +1,15 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=usteer
-PKG_VERSION:=2026.12.16
+PKG_VERSION:=2026.12.25
 PKG_RELEASE:=1
 
-# Source pinned to the hybrid IPv4 peer transport implementation.
-USTEER_SOURCE_COMMIT:=dee346ea05f244521849589cdfba1dde91580c0d
+# Source pinned to the hybrid IPv4 transport with optional zstd level 1.
+USTEER_SOURCE_COMMIT:=a1ba0e27fabcffbeba7951390aa288f211ac51d4
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION)-$(USTEER_SOURCE_COMMIT).tar.xz
-# stage-sdk.sh places the verified, unpublished source archive here.
+# build-prepared.sh copies the pinned source archive here.
 PKG_SOURCE_URL:=file://$(TOPDIR)/custom-distfiles
-PKG_HASH:=e9b48c6ff0540a04b38eb0b08f60dc26b6e624770b6be369210b8d9cc55801cc
+PKG_HASH:=920a22389c1f5754a37f29e1c3622af843d7306c8aa6fce6f2460b7a7de72bfc
 
 PKG_LICENSE:=GPL-2.0-only
 PKG_BUILD_DEPENDS:=libpcap
@@ -21,20 +21,21 @@ include $(INCLUDE_DIR)/cmake.mk
 CMAKE_OPTIONS += -DBUILD_TESTING=ON
 
 ifndef CONFIG_TARGET_x86_64
-USTEER_WLAN_DEPS:=nftables (>=1.0.7), kmod-nft-bridge (>=5.15), iw (>=5.0)
+USTEER_AP_DEPS:=nftables (>=1.0.7), kmod-nft-bridge (>=5.15), iw (>=5.0), libzstd (>=1.5.7)
 endif
 
 define Package/usteer
   SECTION:=net
   CATEGORY:=Network
   TITLE:=Usteer with optional IPv4 unicast and WLAN broadcast suppression
-  EXTRA_DEPENDS:=$(USTEER_WLAN_DEPS)
+  EXTRA_DEPENDS:=$(USTEER_AP_DEPS)
   DEPENDS:=+libubox +libubus +libblobmsg-json +libnl-tiny
 endef
 
 define Package/usteer/description
  Usteer with MTU-bounded updates and optional IPv4 discovery and unicast.
- The existing broadcast transport remains the default.
+ AP packages include the runtime dependency for zstd level 1.
+ Broadcast and uncompressed updates remain the defaults.
 endef
 
 define Package/usteer/conffiles

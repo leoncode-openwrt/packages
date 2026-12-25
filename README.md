@@ -76,7 +76,15 @@ shapers, system logs and throughput under load. To revert, stop and disable
 the managed service before restoring the original controller. Never run two
 controllers on the same queues.
 
-## Usteer revision 4
+## Usteer transport
+
+AP packages require libzstd from the OpenWrt packages feed. The x86_64
+package retains the optional runtime lookup. The default transmit mode
+is `none`. Check `remote_zstd_available` in `ubus call usteer get_config`
+on all receivers before enabling `option remote_compression 'zstd'` on
+any sender. Discovery does not negotiate codecs. Level 1 compression
+precedes splitting and peer delivery. Updates that do not shrink or fit
+use the plain MTU-bounded sender. The WLAN filter works in either mode.
 
 The packaged init script passes the optional UCI boolean `hybrid_ipv4` to
 usteerd. The default continues to use broadcast. Opt in on a trusted IPv4

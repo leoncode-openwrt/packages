@@ -6,8 +6,8 @@
   },
   "usteer": {
     "repository": "leoncode-openwrt/usteer",
-    "commit": "dee346ea05f244521849589cdfba1dde91580c0d",
-    "tree": "735676b9e5e525594cd6a5b258a5f1870e0a2be1"
+    "commit": "a1ba0e27fabcffbeba7951390aa288f211ac51d4",
+    "tree": "bbdff2174fe5d96d3df8d9a8153a23ac08d1ff6a"
   },
   "ustp": {
     "repository": "leoncode-openwrt/ustp",

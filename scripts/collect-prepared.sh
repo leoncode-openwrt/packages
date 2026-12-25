@@ -73,9 +73,11 @@ while IFS=$'\t' read -r task_name task_version task_binary; do
         ustp) test -x "$task_temp/extract-$task_name/etc/init.d/ustpd" ;;
         usteer) test -x "$task_temp/extract-$task_name/etc/init.d/usteer"
                 test -f "$task_temp/extract-$task_name/etc/config/usteer"
+                cmp "$task_repo/packages/usteer/files/etc/init.d/usteer" "$task_temp/extract-$task_name/etc/init.d/usteer"
+                cmp "$task_repo/packages/usteer/files/etc/config/usteer" "$task_temp/extract-$task_name/etc/config/usteer"
                 test -x "$task_temp/extract-$task_name/usr/libexec/usteer-wlan"
                 test -f "$task_temp/extract-$task_name/etc/hotplug.d/net/99-usteer-wlan"
-                for dep in iw nftables kmod-nft-bridge; do
+                for dep in iw nftables kmod-nft-bridge libzstd; do
                     if [[ $task_arch == x86_64 ]]; then
                         jq -e --arg d "$dep" 'all(.info.depends[]; startswith($d + ">=") | not)' "$task_metadata" >/dev/null
                         continue
@@ -141,9 +143,9 @@ runtime_repos=()
 mkdir "$task_temp/solver-keys"
 cp "$task_sdk/public-key.pem" "$task_temp/solver-keys/sdk.pem"
 cp "$task_sdk"/usteer-indexes/openwrt-*.pem "$task_temp/solver-keys/"
-indexes=(base target kmods)
+indexes=(base target kmods packages)
 if [[ $task_arch == x86_64 ]]; then
-    indexes+=(packages luci)
+    indexes+=(luci)
 fi
 for index in "${indexes[@]}"; do
     runtime_repos+=(--repository "$task_sdk/usteer-indexes/$index.adb")

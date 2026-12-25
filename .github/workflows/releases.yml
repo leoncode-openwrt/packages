@@ -29,7 +29,7 @@ jobs:
       tag: ${{ steps.plan.outputs.tag }}
       matrix: ${{ steps.plan.outputs.matrix }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
       - name: Validate source archives and regression fixtures
@@ -48,7 +48,7 @@ jobs:
             REQUESTED_RELEASE=25.12.6
           fi
           python3 scripts/releases.py plan --release "$REQUESTED_RELEASE"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: steps.plan.outputs.build == 'true'
         with:
           name: release-lock
@@ -60,7 +60,7 @@ jobs:
     if: needs.plan.outputs.build == 'true'
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
       - name: Install test dependencies
@@ -81,10 +81,10 @@ jobs:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: release-lock
       - name: Install SDK host dependencies
@@ -116,7 +116,7 @@ jobs:
         run: |
           bash scripts/build-prepared.sh "$ARCH" "$RUNNER_TEMP/sdk"
           bash scripts/collect-prepared.sh "$ARCH" "$RUNNER_TEMP/sdk" "$RUNNER_TEMP/candidates"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: candidates-${{ matrix.arch }}
           path: ${{ runner.temp }}/candidates
@@ -135,13 +135,13 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: release-lock
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: candidates-*
           path: candidates
@@ -172,7 +172,7 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
       - name: Assemble and sign feeds from all published releases
@@ -180,7 +180,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           APK_REPOSITORY_KEY: ${{ secrets.APK_REPOSITORY_KEY }}
         run: bash scripts/pages.sh
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: github-pages
           path: ${{ runner.temp }}/artifact.tar
@@ -188,6 +188,6 @@ jobs:
           if-no-files-found: error
       - name: Deploy APK feed
         id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
       - name: Verify live HTTPS files and fetch packages with APK
         run: python3 scripts/pages.py verify-live --apk "$PAGES_APK"

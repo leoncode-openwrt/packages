@@ -12,7 +12,7 @@
       "patches": [
         {
           "path": "packages/odhcpd-stable/patches/999-dns-rewrite-relay-search-domains.patch",
-          "sha256": "673ffdfdc42e068dccd41a2e84a55a80bf5f672e6b199ba5fbd5832aa90b8410",
+          "sha256": "58ef512b43d3911f072e006497310c91b3ee7fe1ec034984875b21c115a0af5d",
           "provenance": "LeonCode relay search-domain changes on OpenWrt 2ff11d6b41d2bd53e6d5a2336694438e9b0e33a0"
         }
       ],

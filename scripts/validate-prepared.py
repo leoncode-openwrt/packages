@@ -25,7 +25,7 @@ EXPECTED_PATCHES = {
     "cake-autorate": {},
     "odhcpd-stable": {
         "999-dns-rewrite-relay-search-domains.patch":
-            "673ffdfdc42e068dccd41a2e84a55a80bf5f672e6b199ba5fbd5832aa90b8410",
+            "58ef512b43d3911f072e006497310c91b3ee7fe1ec034984875b21c115a0af5d",
     },
     "ustp": {},
     "usteer": {},

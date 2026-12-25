@@ -25,6 +25,13 @@ The reviewed source subtree is pinned in sources/luci-crowdsec.json.
 After copying the exact git archive of the upstream commit into packages/luci-app-crowdsec, run python3 scripts/pin-crowdsec.py FULL_COMMIT
 and advance the package and feed revisions before release.
 
+## odhcpd relay
+
+Recipe revision 11 pins odhcpd-ipv6only r3 to LeonCode commit 608720e.
+Relayed DNSSL respects the outgoing MTU, explicit withdrawals and ra_dns.
+The fork retains DHCPv6 domain rewriting and preserves Reconfigure Key
+delivery in ordinary Replies. The r2 UCI migration stays unchanged.
+
 ## odhcpd defaults
 
 Feed revision 10 ships odhcpd-ipv6only r2 with the same daemon as r1.

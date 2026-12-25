@@ -81,11 +81,12 @@ def main():
                     continue
                 build = tmp / mode / recipe
                 if recipe == 'odhcpd-stable':
-                    # This standalone parser test needs no daemon/UCI runtime.
+                    # The relay tests include odhcpd.h and its libubox headers.
                     build.mkdir()
                     binary = build / 'test_dns_rewrite'
                     run('cc', *flags.split(), '-D_GNU_SOURCE', '-std=gnu11',
-                        '-Wall', '-Wextra', '-Werror', '-I' + str(source / 'src'),
+                        '-Wall', '-Wextra', '-Werror', '-Wno-unused-parameter',
+                        '-I' + str(prefix / 'include'), '-I' + str(source / 'src'),
                         str(source / 'src/dns_rewrite.c'),
                         str(source / 'tests/test_dns_rewrite.c'), '-o', str(binary))
                     run(str(binary), env=env)

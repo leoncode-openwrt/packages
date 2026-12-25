@@ -22,7 +22,7 @@
       "artifacts": [
         {
           "name": "odhcpd-ipv6only",
-          "version": "2026.12.16~2ff11d6b-r2",
+          "version": "2026.12.16~2ff11d6b-r3",
           "binary": "usr/sbin/odhcpd"
         },
         {

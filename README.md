@@ -78,6 +78,10 @@ controllers on the same queues.
 
 ## Usteer transport
 
+Feed revision 12 packages Usteer 2026.12.25-r2 from LeonCode commit
+dc8ed1a. Persistent local size warnings are suppressed per interface.
+Socket errors remain visible, including EMSGSIZE.
+
 AP packages require libzstd from the OpenWrt packages feed. The x86_64
 package retains the optional runtime lookup. The default transmit mode
 is `none`. Check `remote_zstd_available` in `ubus call usteer get_config`

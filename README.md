@@ -91,6 +91,14 @@ timer events. Bridge discovery skips ports that disappear during a scan.
 When netifd omits the bridge priority, USTP tracks delayed kernel updates.
 An explicit ubus priority takes precedence, including zero.
 
+## Usteer configuration
+
+Feed revision 15 packages Usteer 2026.12.26-r1 from LeonCode commit
+[7e8e9f8](https://github.com/leoncode-openwrt/usteer/commit/7e8e9f88a1d7097e19811bb0cc70d3ac7063c27a).
+Partial `update_config` calls retain the existing SSID, aggressiveness
+MAC and event log lists when omitted. Explicit empty arrays still clear
+lists. Full `set_config` calls keep their existing reset behavior.
+
 ## Usteer transport
 
 Feed revision 12 packages Usteer 2026.12.25-r2 from LeonCode commit

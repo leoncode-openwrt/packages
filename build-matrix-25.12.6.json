@@ -37,7 +37,7 @@
         },
         {
           "name": "usteer",
-          "version": "2026.12.25-r2",
+          "version": "2026.12.26-r1",
           "binary": "sbin/usteerd"
         },
         {
@@ -74,7 +74,7 @@
         },
         {
           "name": "usteer",
-          "version": "2026.12.25-r2",
+          "version": "2026.12.26-r1",
           "binary": "sbin/usteerd"
         }
       ]
@@ -101,7 +101,7 @@
         },
         {
           "name": "usteer",
-          "version": "2026.12.25-r2",
+          "version": "2026.12.26-r1",
           "binary": "sbin/usteerd"
         }
       ]

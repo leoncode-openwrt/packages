@@ -22,11 +22,11 @@
     },
     "usteer": {
       "repository": "leoncode-openwrt/usteer",
-      "commit": "dc8ed1ae5d0ac3067a7449779d53c3f87564377b",
-      "git_tree": "4aa1a2ef126ad68d576ae421761ea2f3c59ddbaa",
-      "archive": "usteer-2026.12.25-dc8ed1ae5d0ac3067a7449779d53c3f87564377b.tar.xz",
-      "sha256": "92215228dd704061f96149fe708e2f04435859585ba11c517f849455d84933ac",
-      "source_root": "usteer-2026.12.25",
+      "commit": "7e8e9f88a1d7097e19811bb0cc70d3ac7063c27a",
+      "git_tree": "8578788615faac52ee831a33b26eeed80a81cfa1",
+      "archive": "usteer-2026.12.26-7e8e9f88a1d7097e19811bb0cc70d3ac7063c27a.tar.xz",
+      "sha256": "a6aff7163f38e2744eb4cdaf55395f3254a82324263d1a23f434949dc0eda048",
+      "source_root": "usteer-2026.12.26",
       "patches": [],
       "provenance": {
         "type": "public_commit"

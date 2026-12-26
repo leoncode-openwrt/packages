@@ -11,8 +11,8 @@
   },
   "ustp": {
     "repository": "leoncode-openwrt/ustp",
-    "commit": "7f78defb101f4692baef020e020f594eea522d95",
-    "tree": "8be50cfd22e845d3e5c0551ba54cf311e0196554"
+    "commit": "f6572bf965fa30776a742b4a3752c8ae00405ea9",
+    "tree": "b45e5100b550265bc171e0d7ba304db0681a3b8c"
   },
   "cake-autorate": {
     "repository": "leoncode-openwrt/cake-autorate",

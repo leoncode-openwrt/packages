@@ -78,6 +78,13 @@ controllers on the same queues.
 
 ## USTP
 
+Feed revision 14 packages USTP 2026.12.26~f6572bf9-r1 from LeonCode
+commit f6572bf9. On orderly restart of a netifd-managed bridge, the
+outgoing daemon preserves port states and waits up to three seconds for
+its successor before requesting kernel STP. An upgrade from revision 13
+still runs the old shutdown logic once. Switches already in legacy mode
+may require separate protocol detection.
+
 Feed revision 13 packages USTP 2026.12.25~7f78defb-r1 from LeonCode
 commit 7f78defb. The worker reserves queue space for packet, link and
 timer events. Bridge discovery skips ports that disappear during a scan.
